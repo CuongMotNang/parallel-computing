@@ -1,0 +1,14 @@
+{
+  "run_id": "20261209T021743Z-v3-combined-c26893a2",
+  "verified_baselines": 2229,
+  "missing_baselines": 0,
+  "correct_ratio_direction": true,
+  "strict_rule_and_bounds_recomputed": true,
+  "excluded_wrong_B_self_exports": 495,
+  "independent_sources": 1071,
+  "blocks": 2142,
+  "reps": 21420,
+  "logical_configurations": 1423,
+  "aliases": 352,
+  "high_gap": 200
+}

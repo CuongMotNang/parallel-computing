@@ -1,0 +1,15 @@
+# Đề xuất đo hai nhóm pha bằng M3
+
+Nếu A/A tìm được một thiết kế xen kẽ đủ sức phân giải ở cả bốn tọa độ, dùng đúng K và cách ghép đó cho vòng kiểm chứng M3 riêng. M0 và M3 dùng chung context process, mảng, seed và team runtime nhưng gọi lần lượt với AB/BA cân bằng. Mức warm-up, setup ngoài timer và nhịp đánh giá cần được áp dụng đối xứng. Ghi ảnh hưởng thứ tự và mọi lần chuyển từ M0 sang M3. Cửa sổ batched nếu được chọn chỉ xác nhận tải lặp theo K đã kiểm chứng.
+
+M3 lấy ba dấu thời gian ở các tile được chọn. Đầu tile tới trước scan là pre-scan gồm reduce, chờ barrier và offset. Trước scan tới cuối scan là scan. Dùng parity tile luân phiên theo cặp và chỉ số lần gọi trong batch. Tính hai hiệu trên cùng thread. Tính mean trên tile/thread được chọn trong mỗi lần gọi, rồi mean đều trên K lần gọi của cửa sổ, và median theo block. Xuất phase share dựa trên tổng hai median pha của block. Chẵn/lẻ cần đối chiếu riêng, nhất là khi n nhỏ chỉ có hai tile. Tổng per-thread wall-time không phải wall-time kernel.
+
+Đối chứng mới là M3-sham chạy cùng coarse worker, cùng nhánh ghi record và cùng số lời gọi gián tiếp như M3. Target clock trả hằng. M3-sham khác M4 cũ vì M4 dùng đường fine của M2. Chạy hai tương phản khóa trước, M0/M3 và M0/M3-sham, giữ nhãn đảo và lịch riêng, cùng K đã qua gate A/A. M3-sham cho thấy cấu trúc lấy mẫu có thể tạo sai lệch ngay cả khi không đọc clock thật. So sánh M3–sham chỉ mang tính chẩn đoán vì còn hiệu ứng target, codegen đường gọi, cache và đồng bộ. Không trừ overhead sham khỏi từng pha. M2 giữ làm công cụ chẩn đoán bố trí timer khi cần và offset riêng đã rời mục tiêu nghiệm thu.
+
+Đề xuất 6 phiên mới trên 3 ngày, mỗi phiên 2 block, 12 cặp mỗi block theo từng tọa độ cho mỗi tương phản. Tổng 96 process, 1.152 cặp, 2.304 cửa sổ và 192 warm-up. Mỗi phiên tối đa 15 phút, tổng 90 phút thực thi. Một probe clock tại mỗi p mỗi phiên, tách khỏi timing kernel. Các thông số này cần khóa riêng sau kết quả A/A. Prototype hiện hỗ trợ nhánh M3 và M3-sham phục vụ correctness, kiểm tra dấu thời gian, cùng worker và D2 batching. Lệnh nghiên cứu chính thức của thư mục này chỉ dành cho A/A.
+
+## Khả năng đo trên Linux native
+
+Máy đang truy cập chạy Windows 11 và Ubuntu WSL2 với kernel Microsoft. Liệt kê WSL và kernel chỉ xác nhận môi trường ảo hóa hiện tại. Không xác nhận được một mục boot Linux native từ phiên hiện tại vì đọc BCD bị từ chối quyền. Không có phép đo Linux native nào được thực hiện. [Kiến trúc WSL2 của Microsoft](https://learn.microsoft.com/en-us/windows/wsl/compare-versions).
+
+Nếu tất cả thiết kế A/A trên WSL2 trượt, phương án khả thi là dùng một máy Linux đã có hoặc môi trường boot Linux native được người dùng cho phép. Xác nhận máy không là guest, ghi kernel, CPU/topology, affinity, RAM, power, cgroup, PMU khả dụng, GCC/libgomp, flags và hashes. Tái build cùng snapshot, chạy correctness, lập lại A/A với Run ID và giao thức Linux riêng trước mọi kết luận. Linux native có thể đổi cách lập lịch và giảm một lớp ảo hóa, vẫn cần thử để biết có đạt mức 5% hay không. Kết quả dùng baseline cùng môi trường và giữ cách biệt với Combined V3.

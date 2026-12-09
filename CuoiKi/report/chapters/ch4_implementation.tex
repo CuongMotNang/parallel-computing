@@ -40,9 +40,9 @@ qua \code{scan\_ws\_create}, để thời gian đo không bao gồm chi phí \co
 \begin{lstlisting}[caption={Giao diện chung trong \texttt{scan.h} (rút gọn).},label={lst:iface}]
 typedef int64_t elem_t;
 typedef struct {
-    elem_t *tmp;      // buffer phụ >= next_pow2(n) phần tử
+    elem_t *tmp;      
     size_t  tmp_cap;
-    size_t  block;    // kích thước khối B cho blocked_opt
+    size_t  block;    
 } scan_ws;
 
 typedef void (*scan_fn)(const elem_t *in, elem_t *out, size_t n, scan_ws *ws);
@@ -86,7 +86,7 @@ elem_t *a = out, *b = ws->tmp;
         #pragma omp for schedule(static)
         for (size_t i = off; i < n; i++) b[i] = a[i - off] + a[i];
         #pragma omp single
-        { elem_t *t = a; a = b; b = t; }      // barrier ngầm định
+        { elem_t *t = a; a = b; b = t; }      
     }
     if (a != out) {
         #pragma omp for schedule(static)
@@ -113,7 +113,7 @@ elem_t *x = ws->tmp;
     #pragma omp for schedule(static)
     for (size_t i = 0; i < m; i++) x[i] = (i < n) ? in[i] : 0;
 
-    for (size_t stride = 2; stride <= m; stride <<= 1) {      // up-sweep
+    for (size_t stride = 2; stride <= m; stride <<= 1) {       up-sweep
         const size_t half = stride >> 1;
         #pragma omp for schedule(static)
         for (size_t k = stride - 1; k < m; k += stride)
@@ -121,7 +121,7 @@ elem_t *x = ws->tmp;
     }
     #pragma omp single
     x[m - 1] = 0;
-    for (size_t stride = m; stride >= 2; stride >>= 1) {      // down-sweep
+    for (size_t stride = m; stride >= 2; stride >>= 1) {       down-sweep
         const size_t half = stride >> 1;
         #pragma omp for schedule(static)
         for (size_t k = stride - 1; k < m; k += stride) {
@@ -131,7 +131,7 @@ elem_t *x = ws->tmp;
         }
     }
     #pragma omp for schedule(static)
-    for (size_t i = 0; i < n; i++) out[i] = x[i] + in[i];    // -> inclusive
+    for (size_t i = 0; i < n; i++) out[i] = x[i] + in[i];     -> inclusive
 }
 \end{lstlisting}
 
@@ -153,16 +153,16 @@ elem_t sums[MAX_THREADS + 1];
     const size_t len = (n + p - 1) / p;
     const size_t lo  = min(t * len, n), hi = min(lo + len, n);
 
-    elem_t s = 0;                                   // Pha 1
+    elem_t s = 0;                                    Pha 1
     for (size_t i = lo; i < hi; i++) s += in[i];
     sums[t + 1] = s;
     #pragma omp barrier
 
-    #pragma omp single                              // Pha 2
+    #pragma omp single                               Pha 2
     { sums[0] = 0;
       for (int i = 1; i <= p; i++) sums[i] += sums[i - 1]; }
 
-    s = sums[t];                                    // Pha 3
+    s = sums[t];                                     Pha 3
     for (size_t i = lo; i < hi; i++) { s += in[i]; out[i] = s; }
 }
 \end{lstlisting}
@@ -185,7 +185,7 @@ Ba điểm khác so với Blocked:
 
 \begin{lstlisting}[caption={Blocked-opt: tile vừa L2, một barrier mỗi tile.},label={lst:blockedopt}]
 typedef struct { elem_t v; char pad[64 - sizeof(elem_t)]; } padded_elem;
-static padded_elem part[2][MAX_THREADS];          // đệm 64 byte, bộ đệm kép
+static padded_elem part[2][MAX_THREADS];         
 
 #pragma omp parallel
 {
@@ -195,18 +195,18 @@ static padded_elem part[2][MAX_THREADS];          // đệm 64 byte, bộ đệm
     for (size_t base = 0; base < n; base += tile) {
         const size_t lo = min(base + t * B, n), hi = min(lo + B, n);
         elem_t s = 0;
-        #pragma omp simd reduction(+:s)             // Pha 1 (AVX2)
+        #pragma omp simd reduction(+:s)             
         for (size_t i = lo; i < hi; i++) s += in[i];
         part[buf][t].v = s;
         #pragma omp barrier
-        elem_t off = carry, tot = 0;                // Pha 2: mỗi luồng tự tính
+        elem_t off = carry, tot = 0;                 
         for (int j = 0; j < p; j++) {
             elem_t v = part[buf][j].v;
             if (j < t) off += v;
             tot += v;
         }
         carry += tot;
-        s = off;                                    // Pha 3: dữ liệu còn trong L2
+        s = off;                                     
         for (size_t i = lo; i < hi; i++) { s += in[i]; out[i] = s; }
         buf ^= 1;
     }
@@ -311,6 +311,6 @@ vốn hay xuất hiện trên laptop do hệ điều hành và điều chỉnh x
 \eqref{eq:speedup}, băng thông hiệu dụng \(16n/T\) và vẽ biểu đồ. Nhờ quy trình tự động, toàn bộ
 \cref{ch:experiments} có thể được tái tạo bằng hai lệnh:
 \begin{lstlisting}[language=bash,numbers=none]
-bash scripts/run_all.sh      # khoảng 20 phút
-python scripts/plots.py      # bảng + biểu đồ vào report/
+bash scripts/run_all.sh      
+python scripts/plots.py      
 \end{lstlisting}

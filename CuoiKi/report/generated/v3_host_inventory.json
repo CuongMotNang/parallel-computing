@@ -1,0 +1,14 @@
+﻿{
+    "role":  "Local host inventory read during report revision. For historical runtime, use Combined manifest and session snapshot.",
+    "observed_utc":  "2026-12-09T09:34:15.9904226Z",
+    "model":  "ASUS TUF Gaming F15 FX507ZC4_FX507ZC4",
+    "cpu":  "12th Gen Intel(R) Core(TM) i5-12500H",
+    "cores":  12,
+    "logical_processors":  16,
+    "memory_module_bytes":  [
+                                8589934592,
+                                8589934592
+                            ],
+    "current_windows":  "Microsoft Windows 11 Home Single Language",
+    "current_os_build":  "26300"
+}

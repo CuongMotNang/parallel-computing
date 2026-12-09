@@ -1,0 +1,321 @@
+{
+  "run_id": "20261209T021743Z-v3-combined-c26893a2",
+  "accepted": 2142,
+  "stdout_verified": true,
+  "coverage": {
+    "independent_planned": 1071,
+    "measure_blocks_planned": 2142,
+    "measure_blocks_complete": 2142,
+    "independent_complete": 1071,
+    "logical_planned": 1423,
+    "logical_complete": 1423,
+    "gap_pairs_denominator": 1071,
+    "gap_over_25": 200
+  },
+  "output_verified": {
+    "legacy": {
+      "passed": true,
+      "returncode": 0,
+      "started_utc": "2026-12-09T02:17:53+00:00",
+      "finished_utc": "2026-12-09T02:20:38+00:00",
+      "elapsed_s": 164.52083607099985,
+      "summary": "Ket qua: 945/945 test dat",
+      "log": "legacy-2c2a78ff.log"
+    },
+    "extended": {
+      "passed": true,
+      "returncode": 0,
+      "started_utc": "2026-12-09T02:20:38+00:00",
+      "finished_utc": "2026-12-09T02:21:01+00:00",
+      "elapsed_s": 23.556490467000003,
+      "summary": "Extended: 51940/51940 PASS",
+      "log": "extended-afbaa065.log"
+    }
+  },
+  "benchmark_attempts": 2142,
+  "warmups": 4284,
+  "manifest_sha256": "e01d11634216c6292d6a08a19fb529abefd3637070a3e1385cfac479dc91c440",
+  "binaries": {
+    "bench": "26d24094d94551855847f9ea82a0f43a5561518a9921fc75fb3edcd5441a5df6",
+    "test_legacy": "3fe87769a7e29e1d4d72dc492396bee546650d0d1813fe205bb872d0e5412de5",
+    "test_extended": "50da851c0f4efe364b3db8415aae5f5ba1980767d819a1b2677f5780d3434cc8",
+    "pmu_probe": "2ecac484eab09e6397f54187224a8c0256405e4b1953c58d4c0803962d72df79"
+  },
+  "source_hashes": {
+    "experiments_v2/Makefile": "59c53a644fcbea3e7cb70feb00ca1ab0d8813591781f94493b1acf3eb4992769",
+    "experiments_v2/protocol/matrix.py": "5200a6ae7fe057b792348a50960c7ebc03dcf2e615c6760eae81f740e6431b09",
+    "experiments_v2/protocol/stability_v2.json": "687af14abee72fe9d05cc56f189e8e0b37e70e8a4bb0731a251328800aac4593",
+    "experiments_v2/protocol/v3-lock.json": "e03989f27067a38d5af8119a7387fb853bd0d72ed55c2f19f38ebbc4994b065c",
+    "experiments_v2/scripts/go_gate.py": "3f667fe270b4552ee27488e61afc9d71b3c16a93ef6cd252042fb3597c97654d",
+    "experiments_v2/scripts/locked.py": "46e27f4f2a2902641d70ab740f5dc5b709955b3f949ec50bd8b62afd6a53ed34",
+    "experiments_v2/scripts/preflight_clean.sh": "a77396db9b15f0a42c86ac59c197e09f45630ee7c2783753c98389e67234ae01",
+    "experiments_v2/scripts/run.py": "b44c3edd365c1f530317713f472103715812ab9170a471e7123ae27cb2883aac",
+    "experiments_v2/scripts/sample_windows.ps1": "a8ae5ec711e33973895a362b1a0b3efe9a01c1a62e00217bffeb53ac858abc2a",
+    "experiments_v2/scripts/sample_windows_v3.ps1": "2d8899f3aa710174fcceba0a391b85164341f5cf29d974be80c7b537995de464",
+    "experiments_v2/scripts/stability.py": "240dffc4ab71e9a5d36e919d129a85e119dd5453d132a6175001a99c84aa2262",
+    "experiments_v2/scripts/storage.py": "ebe31d9c8a9f3f48f48b6c5c58ecc5a584307ee3235d3080a417367fac87d9f8",
+    "experiments_v2/scripts/summarize.py": "b9f85a7be269f5c4a21e0a3c4db465e83586353df347c38b0bd21227952ab18a",
+    "experiments_v2/scripts/test_v3.py": "31a77cb5acb80c49eea513c46ead0931d08a95bfdff0eee9dcf7e5333ad9a59d",
+    "experiments_v2/scripts/v3.py": "2a93058024530e4cf922c195ed719613335a9c90440d6f028f6cab16e96c76bb",
+    "experiments_v2/scripts/v3_sampling.py": "d246ca0a618f59974dc1c8c884d0ceb08d351f0ed427f523bfc5e00cee600a88",
+    "experiments_v2/scripts/v3_terminal.sh": "fd90820d5467e093e0cee33251db1708c3363689ccd46b36b1186a14bf18d35f",
+    "experiments_v2/scripts/validate_environment.py": "f5b1fa9f3c7e3667b1e1887cf6dbcc889a31dc19587fdd59396c95766b706b0c",
+    "experiments_v2/scripts/verify_v3_resume.py": "aea3ceb8d4d4d9b25af00f86401748d6a306d0b951259fbc7dd4ad38a041836a",
+    "experiments_v2/src/bench.c": "348a81cada6dafbdcf026208889f19142c4d8b3258d9489f3c4d4df4a2dbc523",
+    "experiments_v2/src/compaction.c": "3170cc17dc969e6bd481ba61508f7c93a7d0641e8f1ba1d17e4aedfc105cbc6b",
+    "experiments_v2/src/kernels.c": "5490541f330200f6e7b9044b0e97bb45340e2efffbeef6018a001df44b6ec5dc",
+    "experiments_v2/src/kernels.h": "36a3e044701adb9c095482742a312a928d96a1f433bfd40de2d3b5ca72027e26",
+    "experiments_v2/src/pmu_probe.c": "66d24ad1e0cacad7dab71f8c0b125041b7e86418e4ea672518f603364bf0c1fd",
+    "experiments_v2/src/team.c": "3ca3c70063f30366992da78f902e03151feffd897a1e04afeba829dbb984ff55",
+    "experiments_v2/src/team.h": "e7e64d3313a531b42d21747a170267d20a11ab2076ea0d2ff70d2445b40bed96",
+    "experiments_v2/src/tiled.inc": "7b3d8fe5ae99165fe94ae9756162009be4bb7943991e87b0c8c5e96f5ae2842e",
+    "experiments_v2/tests/correctness.c": "41d2720de809368e2dafeebee9dac56bd06824a0e016799f262c57a6bbba2f03",
+    "src/scan.c": "e4426dd93f74520ff545c73f67ccd7456c51137e6fe24ccf0658951c2ede79ed",
+    "src/scan.h": "5b900db07132880e30d1761b1bc7091c3121a07fcfcc1d3abce86c388b41b5fe",
+    "src/test_scan.c": "f47fe393d27db64c78cf76e4a018f8e133475174c0466d08aead3bf654751398",
+    "src/compact.c": "79985ec91bec478626fd5ddb05ae0b59b55ded89c3e56911cd0da032fb3ae3a7"
+  },
+  "compiler": "15.2.0",
+  "flags": "-O3 -march=native -std=gnu11 -fopenmp",
+  "matrix_sha256": "b1c3b38c5198064726bf9d3fb51b43f4ccb36d827f0dab3b52162af3eb2873dc",
+  "protocol_sha256": "85f756b2ef3f3efdd94333b1e9e4a97338fc139298b75b9c050af6e0a9ead515",
+  "runtime": {
+    "identity": {
+      "machine_id_sha256": "5072e100338486042038599ca848347e992358fa774b78f59a27df567f9cf3bd",
+      "cpu_model": "12th Gen Intel(R) Core(TM) i5-12500H",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "allowed_cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cpuinfo_sha256": "0530fe7e0f6fdebc9271a7e78104077380f75bd92f3a5533ab673530a0555e29",
+      "libgomp_sha256": "645478cbe100d1465b9d45f7047bca3965358f4d399937e544f55ac7a924d5a3"
+    },
+    "compiler": "15.2.0",
+    "cgroups": {
+      "/sys/fs/cgroup/non-systemd": {
+        "cpu.max": "max 100000"
+      },
+      "/sys/fs/cgroup": {
+        "cpu.max": "max 100000",
+        "cpuset.cpus.effective": "0-15"
+      }
+    },
+    "power_ac_plan": "Online\nPower Scheme GUID: 6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo)",
+    "flags": "-O3 -march=native -std=gnu11 -fopenmp"
+  },
+  "elapsed_s": 2637.8262108939975,
+  "max_rss_kib": 3148200,
+  "min_ram_bytes": 6864388096,
+  "files_sealed_auxiliary": {
+    "review01": 360,
+    "noise01": 916,
+    "followup": 41
+  },
+  "auxiliary_blocks": {
+    "20261209T020637Z-v3-profiling-11c5fc35": 8,
+    "20261209T031708Z-v3-profiling-19392f6c": 8,
+    "20261209T020122Z-v3-large-a0e09c94": 64
+  },
+  "host": [
+    {
+      "session": "d6ec3648ebcb43efa6fc4f7dafcc4ae3",
+      "n_intervals": 3619,
+      "min": 0.03204272363150873,
+      "median": 0.31917631917631917,
+      "max": 1.0,
+      "before": {
+        "utc": "2026-12-09T02:21:01+00:00",
+        "cgroups": {
+          "/sys/fs/cgroup/non-systemd": {
+            "cpu.max": "max 100000",
+            "cpu.stat": "usage_usec 1730235962\nuser_usec 763122703\nsystem_usec 967113259\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+          },
+          "/sys/fs/cgroup": {
+            "cpu.max": "max 100000",
+            "cpu.stat": "usage_usec 1736639835\nuser_usec 765902436\nsystem_usec 970737399\nnice_usec 8000\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-15"
+          }
+        },
+        "loadavg": "4.12 2.26 1.82 1/264 7567",
+        "cpu_pressure": "some avg10=0.02 avg60=0.23 avg300=0.19 total=10863727\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "guest_tasks": [
+          "%CPU STAT COMMAND",
+          " 0.4 S+   python3",
+          " 0.0 Ss+  bash",
+          " 0.0 Ss   systemd-udevd",
+          " 0.0 Ss   systemd",
+          " 0.0 Ss   networkd-dispat",
+          " 0.0 Ssl  unattended-upgr",
+          " 0.0 S<s  systemd-journal",
+          " 0.0 Ss   systemd",
+          " 0.0 Ss   systemd-logind",
+          " 0.0 S    chronyd",
+          " 0.0 Ssl  rsyslogd",
+          " 0.0 Ss   systemd-resolve",
+          " 0.0 Ss   dbus-daemon",
+          " 0.0 Ss+  bash",
+          " 0.0 Ss   bash"
+        ],
+        "memory": {
+          "bytes": {
+            "MemTotal": 8130519040,
+            "MemAvailable": 7524503552,
+            "SwapTotal": 2147483648,
+            "SwapFree": 2147483648
+          },
+          "swap_pages": {
+            "pswpin": 0,
+            "pswpout": 0
+          },
+          "available": 7524503552,
+          "cgroup_limits": []
+        },
+        "libgomp_package": "libgomp1:amd64\t16-20260322-1ubuntu1",
+        "ambient_openmp": {},
+        "effective_default": {
+          "OMP_DYNAMIC": "FALSE",
+          "OMP_NUM_THREADS": "1",
+          "OMP_THREAD_LIMIT": "16",
+          "OMP_MAX_ACTIVE_LEVELS": "1",
+          "OMP_PROC_BIND": "false",
+          "OMP_PLACES": "threads",
+          "OMP_STACKSIZE": "8M"
+        },
+        "telemetry_candidates_milli": {}
+      },
+      "after": {
+        "utc": "2026-12-09T03:06:54+00:00",
+        "cgroups": {
+          "/sys/fs/cgroup/non-systemd": {
+            "cpu.max": "max 100000",
+            "cpu.stat": "usage_usec 12922013382\nuser_usec 10843511199\nsystem_usec 2078502182\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+          },
+          "/sys/fs/cgroup": {
+            "cpu.max": "max 100000",
+            "cpu.stat": "usage_usec 12932349901\nuser_usec 10849183618\nsystem_usec 2083166282\nnice_usec 8000\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-15"
+          }
+        },
+        "loadavg": "3.37 3.84 4.00 1/270 23871",
+        "cpu_pressure": "some avg10=0.36 avg60=0.30 avg300=0.28 total=28452970\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "guest_tasks": [
+          "%CPU STAT COMMAND",
+          " 0.8 S+   python3",
+          " 0.0 Ss   systemd-udevd",
+          " 0.0 Ss   systemd",
+          " 0.0 S<s  systemd-journal",
+          " 0.0 Ss   networkd-dispat",
+          " 0.0 Ssl  unattended-upgr",
+          " 0.0 Ss   systemd-logind",
+          " 0.0 Ss+  bash",
+          " 0.0 Ss   systemd",
+          " 0.0 S    Relay(334)",
+          " 0.0 S    chronyd",
+          " 0.0 Ssl  rsyslogd",
+          " 0.0 Ss   systemd-resolve",
+          " 0.0 Ss   dbus-daemon",
+          " 0.0 Ss+  bash"
+        ],
+        "memory": {
+          "bytes": {
+            "MemTotal": 8130519040,
+            "MemAvailable": 7390425088,
+            "SwapTotal": 2147483648,
+            "SwapFree": 2147483648
+          },
+          "swap_pages": {
+            "pswpin": 0,
+            "pswpout": 0
+          },
+          "available": 7390425088,
+          "cgroup_limits": []
+        },
+        "libgomp_package": "libgomp1:amd64\t16-20260322-1ubuntu1",
+        "ambient_openmp": {},
+        "effective_default": {
+          "OMP_DYNAMIC": "FALSE",
+          "OMP_NUM_THREADS": "1",
+          "OMP_THREAD_LIMIT": "16",
+          "OMP_MAX_ACTIVE_LEVELS": "1",
+          "OMP_PROC_BIND": "false",
+          "OMP_PLACES": "threads",
+          "OMP_STACKSIZE": "8M"
+        },
+        "telemetry_candidates_milli": {}
+      },
+      "sampler": {
+        "guest_count": 5451,
+        "guest_sampler_thread_cpu_s": 4.808737456,
+        "guest_wall_us_median": 1436.37,
+        "guest_wall_us_max": 3738268.575,
+        "windows_exit": 0,
+        "method": "sampler CPU and per-read wall cost; no paired kernel-on/off test"
+      }
+    }
+  ],
+  "current_report_inventory": {
+    ".gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "appendix/appA_code.tex": "bc05c182d83d97c0be219d27b3a3d1712c51919fb9b9d4fada920c7b8ce7ee05",
+    "appendix/appB_data.tex": "ea17a33db34691b9311199f9f1158381e507ec19c8ed22d2ac233b3e232b657b",
+    "chapters/ch1_introduction.tex": "602e19a73ef688d60fcf40be94384c9571527600d1973ab5f9d483853ca67297",
+    "chapters/ch2_background.tex": "74588fc380f393e0fa4c90649e85bbc0376e3743c388d6a6da5a10d87e110a7e",
+    "chapters/ch3_algorithms.tex": "1b4da17cf614bcc5abd00b14f313f6e4a90e918298a152a767a0ac6d287f2130",
+    "chapters/ch4_implementation.tex": "1f5e03fe0658f0aa51a9865f08b71e81003d0a785aec53c1536fc6fbff8e6e02",
+    "chapters/ch5_experiments.tex": "ee2917e9de43217f1ae8481ef168221e9192a89c0865367a222874f53df6b432",
+    "chapters/ch6_conclusion.tex": "77e8f1e33af1d742e30c330b053897e04c11764bda99d1f6e6bb5d7ec2d8c25d",
+    "figures/bind.pdf": "b404d29bd4a7f3331f2132d90f6e543b81860024e2cb50cc612c6bc758b5ba38",
+    "figures/bind.png": "8024aa7f7afe0dd653865853b648d9c503daae048ace164fe7bddd0cda141e9e",
+    "figures/block_size.pdf": "4e96e85d859d78f45a05bcea36b33f40d6ed5d84e7d88a9fb1a01dfbd2a7dee3",
+    "figures/block_size.png": "d7819f5f02ff08e43730c9aa7ccd84e13e7228d0a555053c0fc025c827349aa0",
+    "figures/compact.pdf": "a1dade4335b88de769b16f5238428ed95f3e212bee8f04328b220ae9839cde87",
+    "figures/compact.png": "6168e3bdf6a81226a9a88c7bba4f094ffa8d2b066ad8878e02b4286f76cc7ae4",
+    "figures/logoHUS.jpg": "833298c3dbb791e4be8fc5443dc66d3c6dd39a5a08579da2f3992df05e449da1",
+    "figures/size_speedup.pdf": "52458e00e746b3506c5b9db23ed78f4b7b2db2e0a18ba00b134d0cdf439642d1",
+    "figures/size_speedup.png": "ab3ccf4e41938cbc3ebdda21c4b70987d76ba9ad403321b2d33d660bfd422376",
+    "figures/size_time.pdf": "181317e640df400a9c0bd596a5d11d48e70f44a9b98fe6a855c9990acd30f8f1",
+    "figures/size_time.png": "44b91e2181248d572a78e185a32a28550d32be11a332678017a634c44729eacd",
+    "figures/strong_bandwidth.pdf": "79735ffe9f3731d843564f48c91a665a4c5fd95d282e6739b24df5a42f8e6306",
+    "figures/strong_bandwidth.png": "9b60c8950e3c0ca7cd3d1425f4e9fbace52116d65948e61e651f8c1707e146ae",
+    "figures/strong_small_bandwidth.pdf": "9cf0c6aefc3c4b273b1d8e3b7df5e81f48962c45180fc61d5ddb65b45728d066",
+    "figures/strong_small_bandwidth.png": "0c60ba52658978680d3de4e12aea0c064bde5edd88f68749a28a3b42b8ee05f5",
+    "figures/strong_small_speedup.pdf": "2737ce5e31415361ead50a245449e4e4a6bdab33f05c2ef2a1ec01a796001396",
+    "figures/strong_small_speedup.png": "efc7332f24ec520b0931d2927d0f098328e81851088002eda4988c96d0434f04",
+    "figures/strong_speedup.pdf": "16583ed8383e6388b85505e0a0bf0121f0b248506df869a2011f4bacd24fd0ba",
+    "figures/strong_speedup.png": "2bed7cfd0d8c36aeecf4d3c8e361d9debb4b7236d95ed9f0ac18b64a9cc1db48",
+    "figures/weak.pdf": "7d2a432cba6592c3a6d4457fe1ce37cc1445f79706e724058b975a94e0710aff",
+    "figures/weak.png": "04ebf23f2e913791c9aba9905fb5dfe79102d8d4a486b4a9fc1f50e024730bac",
+    "frontmatter/abbreviations.tex": "0a6eb08c601f15d564148fa938860d31ec0ebc1377a5f03fe1234dd4705a71bc",
+    "frontmatter/abstract.tex": "3d1736ffb5c112c6c9e03172a2f06ce9df48626100ff2e9e05f92a5e10fcdaf6",
+    "frontmatter/acknowledgement.tex": "1117bf498dbbd07b5d3aba5a12476fe6e8b6f617cdf0b9adee875be674afb5ea",
+    "frontmatter/contribution.tex": "66ca6bda9165533e22c9b06860e7c6d31450d39eca3b2f4977a857395f91edcc",
+    "frontmatter/cover.tex": "611dbf63524b6d05fa1712cc634957d3ba0818a75ef8774b007c29e831bebff5",
+    "generated/table_strong.tex": "47bf564a89d5be2ddedb03f451d6583e3a06dd5119aca81f3785e2fb1cbd5792",
+    "main.aux": "9979ee473e28e73d16d589968bb470af7c33e36b85984a9edccbdb743dd00548",
+    "main.bcf": "fd700698f14a16e60b129e631e8fbb50a630c5329aa8afd2bdf04a39a343e500",
+    "main.lof": "a9a479d2c7d4f0de7f0e669b52431c89b719f991088f2ddcb1e87cab2f1e5f38",
+    "main.log": "cbab44bfbe02703304f78c76112171b1781d5ea6e6fa2e8f8d71c75942a5ac6c",
+    "main.lot": "82eef35c0fc28bd09445ea39b4ed398b7c82496f69b130838def6cc0bd5d18f4",
+    "main.out": "3ec419ee8bf248800a1f4707baae9a1fe4e3609bb1ed81850bb40cacdd844c09",
+    "main.pdf": "209f2e4fc7c387f67e8c8d108f91ade62b8ddb721d0532f3f5ecde87874fe2a7",
+    "main.run.xml": "78a75e66d600b96939cf2064f51d1894af2cb25f65348e192ed8a45e8949ebe9",
+    "main.tex": "fa19fbe3835ea78747091cec8e72ce45eb95c9c67c522ba4f462aafb0478807a",
+    "main.toc": "3bf2dd16fd81a106ca258b2ccdf7098e98c83633306dd89970fbe4be0089fb7d",
+    "preamble.tex": "b1f5c8297432f86e52dac64869a7906dd7f225b5873ede7c746ff44280a1125e",
+    "references.bib": "c84ca2db144600a1ee0bb8b329713c004d305704fbc1729b76447f0d4f533b32"
+  }
+}

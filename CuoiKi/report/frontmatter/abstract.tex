@@ -1,2 +1,21 @@
 \chapter*{Tóm tắt}
 \addcontentsline{toc}{chapter}{Tóm tắt}
+\input{generated/v3_results}
+
+Báo cáo trình bày bài toán tổng tiền tố, phân tích các thuật toán theo mô
+hình work--span và đánh giá hiện thực OpenMP trên CPU đa nhân. Chiến dịch
+Combined V3 trên WSL2 thu được \(\vthree{independent_sources}\) nguồn đo,
+mỗi nguồn có hai block. Các phép so sánh tách khả năng mở rộng của cùng
+kernel khỏi lợi thế so với bản tuần tự, đồng thời giữ các phép đo hợp lệ
+có biến động cao.
+
+Trong các cấu hình đã thử, Blocked và Blocked-opt vượt Seq theo quy tắc bảo
+thủ ở một số kích thước lớn. Thêm luồng và thay kích thước tile cho kết quả
+phụ thuộc workload. Với ứng dụng lọc phần tử, Fused nhanh hơn Par3 theo
+trung vị của cả hai block tại
+\(\vthree{fused_both_blocks_faster}/\vthree{fused_coordinates}\) tọa độ,
+trong đó \(\vthree{fused_robust_faster}\) đạt quy tắc bảo thủ. Trung vị tỷ lệ
+gộp là \(\vthree{fused_median}\times\). Khi lấy Seq làm mốc, Fused thắng
+chắc ở \(\vthree{fused_seq_win}/\vthree{fused_coordinates}\) tọa độ.
+Các kết quả làm rõ ích lợi của việc giảm công việc trung gian và giới hạn
+của song song hóa trên lưới đã đo.

@@ -1,0 +1,10 @@
+{
+  "run_id": "20261209T021743Z-v3-combined-c26893a2",
+  "files": 8635,
+  "hashes_match": true,
+  "coursework_report_files": 48,
+  "coursework_report_hashes_match": true,
+  "verified_utc": "2026-12-09T08:59:53.598104+00:00",
+  "coursework_report_compared_with_review_snapshot": true,
+  "expected_inventory_sha256": "6d9e1c7b632758ab5d26d71a0b4f507d63410e304151fba754bd2511e4aa307a"
+}

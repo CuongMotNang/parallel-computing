@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "preserved_preexisting_source_files": 26,
+  "v1_matrix_sha256": "f4d77efb39169343650009779fbed909cbf4ea07e63e2d5036f93523c65358c5",
+  "v3_seal": {
+    "version": 3,
+    "matrix_sha256": "b1c3b38c5198064726bf9d3fb51b43f4ccb36d827f0dab3b52162af3eb2873dc",
+    "protocol_sha256": "85f756b2ef3f3efdd94333b1e9e4a97338fc139298b75b9c050af6e0a9ead515",
+    "seeds": [
+      2026121001,
+      2026121002
+    ]
+  },
+  "official_scope_gate_pass": [
+    "required",
+    "extension-no-tn06",
+    "combined"
+  ],
+  "blocked": [
+    {
+      "scope": "tn06",
+      "reason": "TN06/all blocked: calibration only validates n=2^20,p=4/16; 15-point TN06 not accepted"
+    },
+    {
+      "scope": "all",
+      "reason": "TN06/all blocked: calibration only validates n=2^20,p=4/16; 15-point TN06 not accepted"
+    }
+  ],
+  "large_exactly_64_attempts": true,
+  "full_v3_started": false
+}

@@ -1,0 +1,4 @@
+worker,vpaddq_ymm_lines,has_ymm_reduce,source,caveat
+tiled_v5._omp_fn.0,1,True,Combined/bin/kernels.s,"static code sites, not dynamic instructions or measured effect"
+no_simd_pragma._omp_fn.0,1,True,Combined/bin/kernels.s,"static code sites, not dynamic instructions or measured effect"
+no_padding._omp_fn.0,12,True,Combined/bin/kernels.s,"static code sites, not dynamic instructions or measured effect"

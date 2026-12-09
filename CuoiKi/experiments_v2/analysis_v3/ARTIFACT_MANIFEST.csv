@@ -1,0 +1,98 @@
+path,kind,rows,sha256,bytes,rebuild,inputs
+ALGORITHM_COMPARISON.md,report,,b668b05e4949127ad316c46d999e628ca9067d2a67193852e1cb8ea5e2fd764d,12400,scripts/reports.py + scripts/final_reports.py,tables/ and cited sealed sources
+ANALYSIS_CHANGELOG.md,report,,ff91a8bab83c347d7922846ca85b6fdb3a3c051c24352b47bafdc113322a8ce3,981,scripts/final_reports.py,tables/ and cited sealed sources
+DATA_INTEGRITY_AUDIT.md,report,,70e4c95a69ef798fbc8cf7c3bbed3923a64750a9ec305ee036e9077157c95ca5,7315,scripts/reports.py + scripts/final_reports.py,tables/ and cited sealed sources
+EXECUTIVE_SUMMARY.md,report,,bbaf7ee3617babfbe0ac02925a9a8209939bef74aa4cbcba118ae723ca00b2bf,2112,scripts/reports.py + scripts/final_reports.py,tables/ and cited sealed sources
+FINAL_ACCEPTANCE_CHECKLIST.md,report,,2182c1eef3a360638d37a9beef3d855587b27b00657a2b996c212b39735bad5f,1772,scripts/final_reports.py,tables/ and cited sealed sources
+FINAL_RESULTS_SUMMARY.md,report,,6417172e38c2d68a28dd657180e38fe96cec81f6e1fa12d1aefe06d967189451,1879,scripts/final_reports.py,tables/ and cited sealed sources
+FINAL_REVIEW_REPORT.md,report,,872db587836c295423fca7992af9d82ffc0cceae9f05076655fdbefdd4c216ed,2580,scripts/final_reports.py,tables/ and cited sealed sources
+FULL_ANALYSIS_REPORT.md,report,,df2e39d2c5cc6d9daf86e66dbba7cc2f366c85a583e57da853c72c2e6d379de7,6371,scripts/reports.py + scripts/final_reports.py,tables/ and cited sealed sources
+OPTIMIZATION_ANALYSIS.md,report,,cc2cdf097735fc26a329557f7c5669ef06da6f388752c4c08f8678192a4b2273,8188,scripts/reports.py + scripts/final_reports.py,tables/ and cited sealed sources
+PER_EXPERIMENT_ANALYSIS.md,report,,01ce950491b09af0b52e9b60a6eebf07451a36f3ac5fc5768ecdaf48319366c5,20095,scripts/reports.py + scripts/final_reports.py,tables/ and cited sealed sources
+README.md,report,,3959292d2af56c052cd5bedbc1c3836762170a7ec6e5734ff7fd7e03831dfab0,3331,scripts/reports.py + scripts/final_reports.py,tables/ and cited sealed sources
+REPORT_UPDATE_PLAN.md,report,,8c5d7cfb45191cad511e8e9e0135a19e77cc492f56353313181dcd3408109825,3607,scripts/reports.py + scripts/final_reports.py,tables/ and cited sealed sources
+RESEARCH_FINDINGS.md,report,,e053f4d31f04fce9fe73db77b5b8ad95ff12572dc100a80d78313f753de5e07b,4226,scripts/reports.py + scripts/final_reports.py,tables/ and cited sealed sources
+STABILITY_ANALYSIS.md,report,,15c6bfed4030327699ad698319c2f29428e9ff42238abb01e3819601d036c6f8,8822,scripts/reports.py + scripts/final_reports.py,tables/ and cited sealed sources
+THREATS_TO_VALIDITY.md,report,,767990c89f05d06d1fe1a3e34a6db7610c927e8d6a147fdc66f35ce35824e0e4,3620,scripts/reports.py + scripts/final_reports.py,tables/ and cited sealed sources
+TN06_FINAL_STUDY.md,report,,c8842567502d437358d69b9149f53044135b4ff618baf0f7460ddc2494391684,8400,scripts/reports.py,tables/ and cited sealed sources
+figures/TN02_size.pdf,figure,,e1fcb0a10dbd12feb0025a36e23cd5c4d4f134d082d590a94b1b367c9c785fb5,38885,scripts/figures.py,derived tables in tables/
+figures/TN02_size.png,figure,,e74e9bd4850b5a6de2cc21301ee9fb9db93d73c539751f003a671add62b2bea1,201160,scripts/figures.py,derived tables in tables/
+figures/TN03_efficiency.pdf,figure,,5e616c1ff1f0274eba85dedc79d3423692f818c3682f3143b4b3e204f0ec192b,42177,scripts/figures.py,derived tables in tables/
+figures/TN03_efficiency.png,figure,,e466e8da0d9d35d0426bede55619b1270fde48490d4e14b034fe2339161ec0ca,324576,scripts/figures.py,derived tables in tables/
+figures/TN03_strong.pdf,figure,,9a96359fc3b291085e84518a4df579ed2b47276efa39a16f5491ce60d3425288,34163,scripts/figures.py,derived tables in tables/
+figures/TN03_strong.png,figure,,cd7f339ec583cc0618f615e4a01c0804fd1df02c10dcf4ca3c409472379723f6,317882,scripts/figures.py,derived tables in tables/
+figures/TN04_weak.pdf,figure,,f96b87180d60ffb01626abb1ba55206c4a0d2c9e63325106cb6f7a41b1211773,35607,scripts/figures.py,derived tables in tables/
+figures/TN04_weak.png,figure,,8d79e11764b118fa8d4cf431d0be27e6bbf5434a0f0def7dfd6b982bd39edf84,311330,scripts/figures.py,derived tables in tables/
+figures/TN05_ablation.pdf,figure,,e47273d80973e92def61c2beccd386828e2ff32683ca99c3a8d8fb3d6b9d6d4a,34699,scripts/figures.py,derived tables in tables/
+figures/TN05_ablation.png,figure,,d279cb30d9fa9d00c5f739bac2108a3d8113511d2729710c272d5e407c070866,101312,scripts/figures.py,derived tables in tables/
+figures/TN05_evolution.pdf,figure,,33ed179d48014970f5576afd2172e7d6eaa942ce4d203781617ce4127a41f8a8,29804,scripts/figures.py,derived tables in tables/
+figures/TN05_evolution.png,figure,,d78d41210fcff071e5505be2d69b055234fd7e3eabe3b70cedc7590755fddb0a,353177,scripts/figures.py,derived tables in tables/
+figures/TN06_noise.png,figure,,b55002ec127472797168a34eb0a2138d4bc26742be180e01c8adc89f38c4b19d,51961,scripts/figures.py,derived tables in tables/
+figures/TN07_block_size.pdf,figure,,5b0f763032b04a83ec447e7b5fcea16d19917546027c20d4c0f511c37128efaf,25472,scripts/figures.py,derived tables in tables/
+figures/TN07_block_size.png,figure,,49563e2a73fe3c5fc493804a0352d32471787c9f7c0f2b668bdabd4add87f2aa,190935,scripts/figures.py,derived tables in tables/
+figures/TN07_tile_barriers.pdf,figure,,c41a8c39ee56129f90c688d8483c1e36e8519453d071a03bf34268d0d00395d2,26338,scripts/figures.py,derived tables in tables/
+figures/TN07_tile_barriers.png,figure,,3f041aad1bc6fadfe6fcf6d8c40f0e99c1dfd13372080a769fa981b8254d9782,95598,scripts/figures.py,derived tables in tables/
+figures/TN08_copy.pdf,figure,,2213537a4edb6d30d1d4dc26e81a75b27a84767820d0bb9b5ca25cc8e7600671,27391,scripts/figures.py,derived tables in tables/
+figures/TN08_copy.png,figure,,dfc8db777a144062c6548c079bb74d0cd947b74c079c00db4fe5ee0087a697ea,147484,scripts/figures.py,derived tables in tables/
+figures/TN09_affinity.pdf,figure,,41d799c7d6b27a2fb84e4ee1fdf25f244d3a353c41e3d68df39589bd17a972ff,23995,scripts/figures.py,derived tables in tables/
+figures/TN09_affinity.png,figure,,2e0773d29bfd8328021c38c393f3d0c3dd6f5c0aba885af55fd6ea0a9cd1ab89,132328,scripts/figures.py,derived tables in tables/
+figures/TN10_compaction.pdf,figure,,9acb013902be3d2d1bd949ea7a63eab471fe57b396f72887dff53774442bb7fb,36532,scripts/figures.py,derived tables in tables/
+figures/TN10_compaction.png,figure,,efb45db5d98ddd8aa5a9a335cbccc339c0a62db6ed8f686422282c42a60b83fe,260400,scripts/figures.py,derived tables in tables/
+figures/TN10_fused_par3_heatmap.pdf,figure,,0b0e24f2c569d9afed00fc7dc82e5f4e207a241da5970cac1f6e1c6a9a54f844,35891,scripts/figures.py,derived tables in tables/
+figures/TN10_fused_par3_heatmap.png,figure,,67257d4e4e81f510dab0408ee7d383342037140c54233f6f4de3fb20dd63ccc0,146348,scripts/figures.py,derived tables in tables/
+figures/stability.pdf,figure,,61ef7d798db732d543844a85ebca61a5d5ce9a692478ef454c0924f9b6d45d30,27581,scripts/figures.py,derived tables in tables/
+figures/stability.png,figure,,63d76a6d523e2134a59d7571cb436e3c385dd7c78b78c4b2cff36a7340cd3e49,72442,scripts/figures.py,derived tables in tables/
+scripts/audit.py,script,,ad37b2c3d1af454562f797424916209072bfbe34c6dd2f147efd6206263fc68e,5793,,
+scripts/build.py,script,,a908204b618adf4ad7563ff6f1bce53b76e1b574423e5b03fbdbc25d7aecc5ee,6057,,
+scripts/derive.py,script,,8ed233f75ac4a9bab29b5c54098ed607cdbd4045fa4c75cf35cb630320d12524,23069,,
+scripts/figures.py,script,,c63473d388fb744fed9f488b5029ebe825b042f57be6ed660d4b79c29cc9f397,13377,,
+scripts/final_reports.py,script,,6dcb7a8a85beeb1f2c9582904d5c86c5ce244281d48cd4805f6d3f6918b7cf80,31874,,
+scripts/reports.py,script,,b94bc6507df16e0db3aa6413a681f76871481abc94dbc273dc0830b286050115,66479,,
+scripts/review_metrics.py,script,,096232af8a4b1a9c1fee1e38ed2d88f924df67ffc25cf228fbd80c3c02f40bc5,11294,,
+scripts/supplement.py,script,,1cc02ae514ef89ceac36503d452c6de953ea4d841c27755347243f81a8552ae0,7493,,
+tables/alias_map.csv,table,1438,f480c076619ec899a1d1b98fdab629c80d869f1f77279ce3b741d6fb2207ee4f,380557,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/amdahl_and_saturation.csv,table,50,c6514dfb1bcc88718aa08df41dbbef1ceb7bdefc64ce84587a8ac12121010a60,7966,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/assembly_checks.csv,table,3,3e2869fa68dba596bfdae3bb1cd0a40499a130133bcecfad9a840fc98ebd2b6f,408,scripts/supplement.py,"TN06 evidence, Combined assembly and derived tables, or current report PDF"
+tables/audit.json,receipt,,7c60ec8d11331fdcee8821cc84f8f964bde9a822e0a86bba596094f46e9e0d9b,16208,scripts/audit.py,"Combined manifest, attempts, old SHA-256 inventory and auxiliary archives"
+tables/bandwidth.csv,table,285,d1b5d6e2a64fafbfc52734e78d59a92991f9d590d7fc48e1b9f1204d288816bd,56321,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/baseline_coverage.csv,table,24,6d311ee940eff1ca7f4e139efc37b15b9de180c6b0717dec1011d3f800bee8e0,742,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/block_choice.csv,table,180,8c9d6593ac50be23afd132a4d84f1d4152e4926bf19509371cf87909fc866746,108977,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/compaction_retention.csv,table,54,60289ba20517b2f826eb20fe3e3adb10b874dc3cc7a173cb69c621aee9ba9984,5156,scripts/supplement.py,"TN06 evidence, Combined assembly and derived tables, or current report PDF"
+tables/comparison_examples.csv,table,153,8b515230019c909229203ec3afed56e9968d4c88c4614a47c42a7a1a39596dc7,98533,scripts/supplement.py,"TN06 evidence, Combined assembly and derived tables, or current report PDF"
+tables/coverage_by_TN.csv,table,8,2a980556b24b99b97e4687d3f1c83e897968f678c332f4d3bfeaf81238e4ec5f,284,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/current_report_inventory.csv,table,1,1b840bf40b67440496e2cfb73e30799cc8b2d3eee8d969bed6c85e0aaeac61d5,163,scripts/supplement.py,"TN06 evidence, Combined assembly and derived tables, or current report PDF"
+tables/final_baseline_audit.csv,table,24,cb52a51b1591cc9b8a42f876e95da4189deb93058933c7c3a84fa565deb8670c,524,scripts/review_metrics.py,Combined raw and sealed matrix; source_pairs and matched derived ratios
+tables/final_review_checks.json,receipt,,b6a3a24569858f77155443b47c514f01ac9f7fc3cfbf8ddc6432700a9a337a8a,369,scripts/review_metrics.py,Combined raw and sealed matrix; source_pairs and matched derived ratios
+tables/gap_cv_classes.csv,table,4,2c207f56ec7f2fe0db229baac44f47600088f34413d8b3a6be61ef13294f56d1,191,scripts/review_metrics.py,Combined raw and sealed matrix; source_pairs and matched derived ratios
+tables/high_gap_sources.csv,table,200,34215cf67b09ea8b9cd95710fe415cde9427ad2f6e074770d870a2331a06eece,73689,scripts/supplement.py,"TN06 evidence, Combined assembly and derived tables, or current report PDF"
+tables/legacy_baseline_exceptions.csv,table,495,11c5fe9ee5afa6107dd4b3c981918d8dfba309d6b4e4e8ba1956a1b5a19092f4,69300,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/logical_timings.csv,table,4269,372443c062a03c187296b4ac6ad80f26480e69dd55f0ed548a4ff792d994a456,2740602,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/matched_ratios.csv,table,2229,b143fe33ab4c42b849284061c42761b490d2989e70e2191d3fa7e15ad8a7085b,1426181,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/missing_baselines.csv,table,0,01439c5700ded6d0cb8850e465ed934bb9b599fe8a2c929a6f4034b04507ec51,39,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/preservation.json,receipt,,ad1e9c8b31fb21653a842a99f94cbaef2491e98980f6c4df88afe1b57b762847,383,scripts/audit.py --final,"Combined manifest, attempts, old SHA-256 inventory and auxiliary archives"
+tables/process_audit.csv,table,2142,28beba68ca72dc4525913704b925e60811a67eedd4c4ca0aac7def47eb44ac85,449471,scripts/audit.py,"Combined manifest, attempts, old SHA-256 inventory and auxiliary archives"
+tables/ranking_groups.csv,table,225,64de0c15a9ef36974ca68ea735cb4c14cb1d41e12870e5e7c9bcaa1aef07cda6,27159,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/ranking_pairs.csv,table,1278,a2b250421d8c13d7d93623b6a65971040103a8b1b18807e9cd9819b277c96a08,744037,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/ranking_sensitivity.csv,table,675,6a135082c800273bc3903b426f7c4af13fd793569a5c2626b12e8d3cc9e3983f,42949,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/scaling_increments.csv,table,200,9e12ab4eef52fe3499dfe42a099853e6b85a8fc7dea550a326867ffa4b76f8e0,116652,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/scaling_plateau.csv,table,25,82c3274851f7f638787f2fbcc0731a352bb740effe9426442b2a051028052e6b,1906,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/sensitivity.csv,table,153,96c2ef1f331e2d398b3a358ccd8ba5ef24124fa912d298147f0f947152a6d93a,17078,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/size_crossover.csv,table,30,d92fb56e5fc6b2accbbb464203db0cd455fcacd958b770aabd48129dc95a96cd,1562,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/source_pairs.csv,table,1071,b206c48cc1a5e03370048e56d53ed31703599641a56415b6892fb89112dd67d6,395388,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/stability_groups.csv,table,124,e11bc75179fa1095a04851d14fc0754aefbfba39a67d794c1ed696606094115e,16766,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"
+tables/timing_windows.csv,table,27,5736b3e63501e08d700963d01f6eaedbf8670f6ee6ff5dcdafc1820ea421e894,830,scripts/supplement.py,"TN06 evidence, Combined assembly and derived tables, or current report PDF"
+tables/tn02_strict_win_regions.csv,table,30,db3f1b887f84e506b64ff7265919bd1a27644804fa58d13cfc6b9d04f25b32e4,809,scripts/review_metrics.py,Combined raw and sealed matrix; source_pairs and matched derived ratios
+tables/tn02_tn03_efficiency.csv,table,1204,144dada75cf53f9da774e8619ab1b3ba1dd6a0e69d25533888261f3a288a2393,804055,scripts/review_metrics.py,Combined raw and sealed matrix; source_pairs and matched derived ratios
+tables/tn03_thread_penalties.csv,table,200,4ba27b75c4b8268dbc8e916a851362bfbda4db769561524a8b7b015a521e899e,128773,scripts/review_metrics.py,Combined raw and sealed matrix; source_pairs and matched derived ratios
+tables/tn05_versions.csv,table,162,f9b3743a6d1b3a42accf77554b35e1e822f225973e96503aebd4fe547d9bdfd4,100967,scripts/review_metrics.py,Combined raw and sealed matrix; source_pairs and matched derived ratios
+tables/tn06_calibration.csv,table,4,81996d8ba2bd33fb37a78a26f18b2bb33a366e30eba633589a7b4a226b4e0cf1,753,scripts/supplement.py,"TN06 evidence, Combined assembly and derived tables, or current report PDF"
+tables/tn06_noise01.csv,table,20,8f4bb40a5b979e5d5e48eb83978a322d79fbba0ac1b26bb848a39924c7fd44fd,4309,scripts/supplement.py,"TN06 evidence, Combined assembly and derived tables, or current report PDF"
+tables/tn06_noise01_ranges.csv,table,5,0f87a1e6535dcbf4e6cd911ebd646e0e6173253a7a8c5e168ffe8cdf7cb5bc5a,380,scripts/supplement.py,"TN06 evidence, Combined assembly and derived tables, or current report PDF"
+tables/tn06_review01_groups.csv,table,2,59f80ff7b6489270f79e8da1b66de30406933fb9ac9c3a4ea2a2169556f1eb70,147,scripts/supplement.py,"TN06 evidence, Combined assembly and derived tables, or current report PDF"
+tables/tn06_review01_methods.csv,table,5,e0c5c0672dae83b22b91f1b0902867ab40577973eaae08f36f85beafef079fbd,468,scripts/supplement.py,"TN06 evidence, Combined assembly and derived tables, or current report PDF"
+tables/tn06_review01_resolution.csv,table,6,d224dd113fddb279c3884d980864d6fd1ef46f806d3ad15e23e289b9ad560373,714,scripts/supplement.py,"TN06 evidence, Combined assembly and derived tables, or current report PDF"
+tables/tn07_tile_work.csv,table,180,f327eff67b752afca81ad1edce97627a25528803053dadc55dd527d972578182,129450,scripts/review_metrics.py,Combined raw and sealed matrix; source_pairs and matched derived ratios
+tables/tn10_absolute_vs_seq.csv,table,216,5410f263d435692a28664baf836d5bb89c9ff726f4c1eef2c6619252442900dd,158758,scripts/review_metrics.py,Combined raw and sealed matrix; source_pairs and matched derived ratios
+tables/tn10_fused_par3_grid.csv,table,108,89a956cc9e10557836218dbb4b15dc912403629965bb37d0dbcf98b722a71cc4,73853,scripts/review_metrics.py,Combined raw and sealed matrix; source_pairs and matched derived ratios
+tables/tn10_fused_par3_groups.csv,table,88,fc6208889547ebc761ed15d38d5068c2f19ba260a060463cecb76b1fb10eebf8,12435,scripts/review_metrics.py,Combined raw and sealed matrix; source_pairs and matched derived ratios
+tables/weak_scaling.csv,table,60,ecb154990db126e7385a5857391fc3cdc3eae506e5f62c7dd8dc7b077aafe93b,38613,scripts/derive.py,"Combined raw, protocol matrix and legacy exports for baseline audit"

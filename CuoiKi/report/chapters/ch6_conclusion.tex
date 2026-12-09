@@ -1,2 +1,55 @@
 \chapter{Kết luận và hướng phát triển}
 \label{ch:conclusion}
+
+\section{Kết luận}
+
+Báo cáo đã hiện thực hóa các phương án tổng tiền tố trong mô hình bộ nhớ
+chia sẻ bằng OpenMP và kiểm tra đầu ra theo mốc tuần tự. Hai suite trong
+TN01 đạt \(\vthree{legacy}/\vthree{legacy}\) và
+\(\vthree{extended}/\vthree{extended}\) ca. Phân tích hiệu năng dựa trên
+\(\vthree{independent_sources}\) nguồn đo ở hai block của Combined V3,
+giữ cả \(\vthree{high_gap}\) nguồn Gap cao và giới hạn độ chắc của từng
+so sánh theo quy tắc ở \cref{sec:v3-metrics,sec:v3-uncertainty}.
+
+Đối với câu hỏi scan song song nhanh được đến đâu, các miền đã đo cho
+thấy Blocked và Blocked-opt có thể vượt Seq ở một số kích thước lớn,
+nhưng không có một ngưỡng kích thước hay số luồng tốt nhất cho mọi kernel.
+Trong strong scaling, \(\vthree{tn03_below}/\vthree{tn03_total}\) tỷ lệ
+gộp ở \(p>1\) thấp hơn mốc tự thân \(p=1\). Trong weak scaling,
+\(\vthree{tn04_below}/\vthree{tn04_total}\) điểm \(p>1\) tăng thời gian
+so với tải một luồng, dù throughput tổng ở một số điểm vẫn tăng.
+Work và span giải thích khả năng chia việc, còn bộ nhớ và đồng bộ làm
+thay đổi hiệu quả trên máy thực. Copy là mốc hiệu dụng để đọc kết quả
+theo hướng đó.
+
+Đối với tối ưu kernel, ablation trên nền V5 cho median lợi ích
+\(\vthree{drop_private_offsets}\times\) cho offset riêng và
+\(\vthree{drop_double_buffer}\times\) cho đệm kép. So trực tiếp với
+Blocked-opt gốc, V5 có median \(\vthree{v5_vs_original}\times\).
+Kết quả cho thấy giá trị của các đối chứng riêng khi đọc ảnh hưởng của
+một kỹ thuật. Không thể suy lợi ích tổng bằng cách ghép các tỷ lệ đó.
+Lưới \(B\) và \(p\) làm rõ tác động đồng thời của work cục bộ, đồng bộ
+và locality, hỗ trợ chọn cấu hình theo tải đo được.
+
+Ứng dụng lọc phần tử cho bằng chứng nhất quán nhất. Fused giảm các mảng
+trung gian và lượt đi qua bộ nhớ của Par3, nhanh hơn theo median ở cả
+hai block tại \(\vthree{fused_both_blocks_faster}/\vthree{fused_coordinates}\)
+điểm, trong đó \(\vthree{fused_robust_faster}\) điểm thắng bảo thủ.
+Median tỷ lệ gộp là \(\vthree{fused_median}\times\). Với mốc Seq,
+Fused thắng chắc \(\vthree{fused_seq_win}/\vthree{fused_coordinates}\)
+và Par3 thắng chắc \(\vthree{par3_seq_win}/\vthree{fused_coordinates}\).
+Cải thiện một thuật toán song song và quyết định có nên song song hóa
+là hai kết luận khác nhau. Các điều kiện cụ thể được trình bày ở
+\cref{sec:exp-app}.
+
+\section{Hướng phát triển}
+
+Lặp giao thức trên Linux native với cùng nguồn, build và CPU nếu có thể.
+Nhiều phiên và Run ID riêng giúp đánh giá biến động theo thời điểm và môi
+trường. Bộ đếm cache, DRAM, nhánh và dữ liệu lịch luồng có thể kiểm tra
+các cơ chế được đề xuất. Kiểm chứng quy tắc chọn \(p,B\) và kernel trên
+đầu vào khác seed sẽ cho biết mức khái quát của kết quả.
+
+Với TN06, cần xác lập mức nhiễu bằng đối chứng cùng kernel rồi kiểm tra
+overhead pha trên môi trường mới. Trong phạm vi hiện tại, TN06 chưa
+nghiệm thu và chưa cung cấp số liệu pha đưa vào kết luận.

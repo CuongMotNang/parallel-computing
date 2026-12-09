@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "dataset_seed": 2026,
+  "warmups": 2,
+  "kernels": ["copy", "blocked", "blocked_opt", "blelloch"],
+  "short_sizes": [65536, 1048576],
+  "survey_threads": [4, 16],
+  "survey_reps": 5,
+  "survey_order_seeds": [2026120911, 2026120912],
+  "confirmation_threads": [4, 12, 14, 16],
+  "confirmation_reps": 10,
+  "confirmation_order_seeds": [2026120921, 2026120922],
+  "large_sizes": [8388608, 67108864],
+  "large_threads": [4, 16],
+  "large_reps": 5,
+  "large_seed": 2026120931,
+  "max_gap": 0.25,
+  "anomaly_window_s": 0.00015,
+  "places": "threads",
+  "policies": [
+    ["baseline", null, "false"],
+    ["active-false", "ACTIVE", "false"],
+    ["active-close", "ACTIVE", "close"],
+    ["active-spread", "ACTIVE", "spread"],
+    ["passive-false", "PASSIVE", "false"],
+    ["passive-close", "PASSIVE", "close"],
+    ["passive-spread", "PASSIVE", "spread"]
+  ]
+}

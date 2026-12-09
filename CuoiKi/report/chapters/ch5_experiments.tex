@@ -1,6 +1,705 @@
 \chapter{Thực nghiệm và đánh giá}
 \label{ch:experiments}
-\section{Môi trường}\label{sec:exp-env}
-\section{Strong}\label{sec:exp-strong}
-\section{Block}\label{sec:exp-block}
-\section{App}\label{sec:exp-app}
+
+\section{Môi trường và thiết kế thực nghiệm}\label{sec:exp-env}
+
+Chương này đánh giá các thuật toán bằng một bộ thí nghiệm thống nhất, gồm
+1.071 cấu hình được đo độc lập. Mỗi cấu hình được chạy trong hai lượt đo
+riêng biệt; mỗi lượt có hai lần chạy khởi động và mười lần chạy lấy số liệu.
+Thứ tự các cấu hình được xáo trộn độc lập giữa hai lượt để hạn chế ảnh hưởng
+của thời điểm đo. Trong hồ sơ lưu trữ, bộ thí nghiệm này có tên
+\textit{Combined V3}; ``V3'' là phiên bản thứ ba của giao thức đo, không phải
+phiên bản thuật toán. Phần này trình bày môi trường, cách tính chỉ số và kết
+quả trước khi thảo luận giới hạn của chúng. \Cref{app:data} hướng dẫn truy
+vết các số liệu về dữ liệu đo gốc.
+
+\subsection{Phần cứng và phần mềm}
+
+\begin{table}[htbp]
+\centering
+\caption[Môi trường của Combined V3.]{Môi trường của Combined V3. Nguồn chính là manifest, build và snapshot phiên đo.}
+\label{tab:v3-env}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}X@{}}
+\toprule
+\textbf{Thành phần} & \textbf{Cấu hình} \\
+\midrule
+Máy và bộ xử lý & ASUS TUF Gaming F15, Intel Core i5-12500H, 12 nhân vật lý, 16 luồng logic.
+Host có hai thanh RAM 8~GiB. Guest ghi nhận 16 vCPU (0--15) và khoảng 7,57~GiB RAM. \\
+Hệ điều hành & Host Windows 11, guest Ubuntu trên WSL2, kernel đo thực tế
+\path{6.18.58.1-microsoft-standard-WSL2}. Host chạy nguồn AC, chế độ Turbo. \\
+Build & GCC 15.2.0, cờ tối ưu \path{-O3 -march=native -std=gnu11 -fopenmp}.
+Binary liên kết \path{libgomp.so.1}, gói guest \path{libgomp1:amd64} bản
+\path{16-20260322-1ubuntu1}. \\
+Runtime & \path{OMP_WAIT_POLICY=PASSIVE}, \path{OMP_PROC_BIND=spread}, \path{OMP_PLACES=threads}.
+Tắt đội động, giới hạn 16 luồng và một mức song song hoạt động, stack mỗi worker 8~MiB.
+TN09 thay tham số binding giữa \texttt{false}, \texttt{close} và \texttt{spread}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Thông tin máy và RAM vật lý ở \cref{tab:v3-env} được kiểm tra lại trên host. Snapshot Combined lưu kernel guest
+và cấu hình chạy, không lưu số build Windows tại thời điểm đo. Mask affinity quan sát được là
+mask vCPU trong guest. Nó không chỉ ra worker nằm trên P-core hay E-core của host.
+Build log ngày 09/12/2026 còn ghi \path{-Wall}, \path{-Wextra}, \path{-Wpedantic},
+\path{-D_GNU_SOURCE}, các include path \path{-I../src}, \path{-Isrc} và cờ
+\path{-Wl,--wrap=GOMP_parallel} để driver quan sát đội luồng.
+
+\subsection{Dữ liệu đầu vào và tổ chức phép đo}
+
+Scan dùng số nguyên 64 bit. Driver ánh xạ \(\mathtt{mix64}(2026+i)\) về miền
+\([-1000,1000]\) để tạo giá trị tại chỉ số \(i\).
+Trong compaction, driver tạo đúng \(k=\lfloor nr/100\rfloor\) phần tử thỏa điều kiện
+\(x>0\) và chia hết cho 3, với \(r\) là phần trăm giữ yêu cầu.
+Vị trí giữ được chọn theo seed và số phần tử còn cần giữ. Phần tử giữ mang nhãn \(3(i+1)\),
+phần tử bị loại mang nhãn \(-(i+1)\). Nhờ vậy có thể kiểm tra cả số lượng và thứ tự đầu ra.
+
+Hai hoán vị cấu hình dùng seed \(2026121001\) và \(2026121002\), được khóa trước.
+Block 1 hoàn tất trước block 2. Mỗi cấu hình trong mỗi
+block chạy ở một tiến trình mới, làm nóng hai lần và đo mười lần bằng
+\code{omp\_get\_wtime()}. Cấp phát, first-touch và đối chiếu đầu ra nằm ngoài timer.
+Riêng \code{omp scan}, vùng đo gồm cả scratch do GCC tạo bên trong kernel.
+Hai lịch độc lập về cách xáo trộn, nhưng chạy nối tiếp trên cùng máy. Các lần lặp trong
+cùng process chia sẻ trạng thái runtime và bộ nhớ.
+
+Ma trận V3 định nghĩa \(\vthree{all_logical}\) yêu cầu logic,
+\(\vthree{all_sources}\) nguồn đo và \(\vthree{aliases}\) alias. Combined khóa phạm vi bỏ
+riêng \(\vthree{tn06_excluded}\) nguồn TN06 chưa nghiệm thu. Manifest và raw xác nhận
+\(\vthree{independent_sources}\) nguồn, \(\vthree{logical_configurations}\) yêu cầu logic,
+\(\vthree{blocks}\) đơn vị nguồn--block, \(\vthree{reps}\) lần lặp đo và
+\(\vthree{warmups}\) lần làm nóng. Alias chỉ dùng lại nguồn cùng khóa thực thi và cùng block.
+Các phép đo tham chiếu ngoài Combined không tham gia baseline của chương này.
+
+Giao thức trước V3 đặt điều kiện ổn định Gap cho toàn bộ nhóm xác nhận trước khi chạy rộng.
+Các lượt xác nhận cho thấy điều kiện này khó đạt đồng đều trên host WSL2 đang dùng.
+V3 giữ nguyên các chốt kỹ thuật về đầu ra, đội luồng, RAM, paging, timeout và toàn vẹn,
+đồng thời dùng hai block để quan sát biến động trực tiếp. Gap và CV được dùng để hạn chế
+mức độ khẳng định. Những phép đo hợp lệ có biến động cao vẫn được tổng hợp. Cách lựa chọn
+này giữ được thông tin về các cấu hình nhạy với điều kiện chạy, thay vì chọn lại phép đo
+cho đến khi biến động thấp.
+
+\subsection{Đại lượng phân tích và quy tắc so sánh}
+\label{sec:v3-metrics}
+
+Ký hiệu \(M_{i,b}\) là trung vị của mười lần đo cấu hình \(i\) ở block \(b\).
+Trung vị gộp lấy trực tiếp trên 20 lần đo hợp lệ của cùng nguồn. Mỗi tỷ lệ trong block
+dùng target \(a\) và baseline \(z\) cùng Run ID và cùng block, khớp các biến kiểm soát
+theo phép so sánh. Các tỷ lệ gộp dùng trung vị gộp của hai phía.
+\begin{align}
+S_b(a;z)&=\frac{M_{z,b}}{M_{a,b}}, &
+E_b&=\frac{S_b}{p}, &
+U_b&=\frac{n}{M_{a,b}}, \label{eq:v3-performance}\\
+\mathrm{CV}_b&=\frac{s_b}{\overline{T}_b}, &
+\mathrm{Gap}&=\frac{\max(M_{i,1},M_{i,2})}{\min(M_{i,1},M_{i,2})}-1. \label{eq:v3-quality}
+\end{align}
+Ở đây \(s_b\) là độ lệch chuẩn mẫu, \(U_b\) tính bằng phần tử đầu vào mỗi giây, \(p\) là
+số luồng thực. \(S<1\) biểu thị chậm hơn baseline. \emph{Self-speedup} dùng cùng kernel
+ở \(p=1\); speedup so Seq dùng thuật toán tuần tự tương ứng ở cùng \(n\) và đầu vào.
+Trong weak scaling, với \(L=n/p\), hiệu suất là \(T(L,1)/T(pL,p)\), còn hệ số tăng
+throughput tổng là \(p\,T(L,1)/T(pL,p)\). Băng thông hiệu dụng TN08 lấy \(16n/T\)
+byte/s và quy đổi sang GB/s thập phân.
+
+Quy tắc gọi \(a\) \emph{thắng bảo thủ} yêu cầu hai nguồn đủ block, mỗi nguồn có
+Gap \(\leq25\%\) và CV \(\leq20\%\) ở từng block. Hai trung vị target phải thấp hơn hai
+trung vị baseline kể cả khi xét chéo block, tức
+\(\max_b M_{a,b}<\min_b M_{z,b}\). Đồng thời \(Q_{3,a,b}<Q_{1,z,b}\) ở cả hai block,
+với \(Q_1,Q_3\) là hai phân vị tạo nên dải IQR trong một process.
+Chậm chắc được tính bằng cách đảo target và baseline. Hai trung vị cùng hướng cho biết
+xu hướng lặp lại, nhưng vẫn có thể thiếu điều kiện để xếp hạng bảo thủ.
+Quy tắc là tiêu chí mô tả được khóa trước, không sinh \(p\)-value hay khoảng tin cậy.
+Trong hình đường, nét liền và đứt lần lượt biểu thị block đo 1 và 2. Vùng tô trên
+biểu đồ thời gian biểu thị IQR, còn vùng tô trên biểu đồ tỷ lệ nối hai tỷ lệ block.
+Ký hiệu \(B\) chỉ kích thước khối của thuật toán.
+
+\subsection{Hệ thống thí nghiệm}
+
+\Cref{tab:v3-design-a,tab:v3-design-b} tách biến thay đổi và đại lượng đáp ứng. Các TN
+timing giữ cố định kiểu dữ liệu, seed, build, policy và phạm vi timer, trừ tham số ghi
+rõ trong từng hàng. \(B_0=32\,768\) phần tử mỗi luồng là mức tham chiếu của Blocked-opt.
+Mốc tự thân giữ cùng thuật toán và \(B\). Các trường hợp hàm không dùng tile
+vẫn mang \(B_0\) trong ma trận để đối chiếu khóa.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Thiết kế TN01--TN05.]{Thiết kế thực nghiệm TN01--TN05. Nguồn: ma trận và giao thức V3.}
+\label{tab:v3-design-a}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.2cm}X>{\raggedright\arraybackslash}p{3.5cm}@{}}
+\toprule
+\textbf{TN} & \textbf{Câu hỏi} & \textbf{Kernel và yếu tố khảo sát} & \textbf{Đáp ứng, mốc và trạng thái} \\
+\midrule
+01 & Đầu ra scan và compaction đúng trên các ca thường và biên? &
+Các kernel theo hai suite, thay \(n,p,B\), đầu vào hoặc tỷ lệ giữ theo ca. &
+Đầu ra, số lượng, thứ tự, canary và đội luồng. Mốc tuần tự. Đạt. \\
+02 & Tăng \(n\) giúp scan song song vượt Seq ở đâu? &
+Seq, năm scan song song và Copy tham chiếu. \(n=2^d\), \(d=16,\ldots,27\), \(
+p\in\{1,2,4,8,12,16\}\) cho bản song song, \(B_0\) theo ma trận. &
+Thời gian, \(S,E\). Seq cùng \(n\) và self \(p=1\). Đạt. \\
+03 & Ở \(n\) cố định, thêm luồng cải thiện latency đến đâu? &
+Cùng họ scan. \(n\in\{2^{16},2^{18},2^{20},2^{23},2^{26}\}\), \(p\in\{1,2,4,6,8,10,12,14,16\}\). &
+Thời gian, \(S,E,U\). Seq và self \(p=1\) ở \(n\) cố định. Đạt. \\
+04 & Giữ tải mỗi luồng có giữ thời gian khi tăng tổng tải? &
+Năm scan song song và Copy, \(L=2^{16},2^{20}\), \(p\in\{1,2,4,8,16\}\). &
+Thời gian, hiệu suất weak, throughput. Cùng kernel \(T(L,1)\). Đạt. \\
+05 & Tiling, padding, SIMD, offset và đệm kép tác động ra sao? &
+V0--V5, phép bỏ từng kỹ thuật, Blocked và Blocked-opt gốc.
+\(n\in\{2^{20},2^{23},2^{26}\}\), \(p\in\{4,8,16\}\). &
+Thời gian và tỷ lệ theo block. Mốc tiền nhiệm hoặc biến thể đối chứng ở cùng \(n,p\). Đạt. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption[Thiết kế TN06--TN10.]{Thiết kế thực nghiệm TN06--TN10. Nguồn: ma trận và giao thức V3.}
+\label{tab:v3-design-b}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.2cm}X>{\raggedright\arraybackslash}p{3.5cm}@{}}
+\toprule
+\textbf{TN} & \textbf{Câu hỏi} & \textbf{Kernel và yếu tố khảo sát} & \textbf{Đáp ứng, mốc và trạng thái} \\
+\midrule
+06 & Có thể phân giải thời gian pha V5 với mức can thiệp chấp nhận được? &
+V5 thường và có instrumentation. Thay cách đo và tọa độ theo hồ sơ kiểm chứng riêng. &
+Wall-time, overhead, độ lặp và độ phân giải. Mốc V5 thường. Chưa nghiệm thu. \\
+07 & \(B\) ảnh hưởng latency của Blocked-opt ra sao? &
+\(n\in\{2^{20},2^{23},2^{26}\}\), \(p\in\{2,4,8,12,16\}\), \(B=2^j\), \(j=9,\ldots,20\). &
+Thời gian, \(S\), số tile và barrier theo source. Mốc \(B_0\) cùng \(n,p\). Đạt. \\
+08 & Scan đạt bao nhiêu so với tham chiếu Copy? &
+Seq, Blocked, Blocked-opt và Copy. \(n\in\{2^{16},2^{20},2^{23},2^{26},2^{27}\}\).
+Seq chỉ \(p=1\), các bản song song dùng sáu mức \(p\) như TN02. &
+\(16n/T\) và \(T_{\mathrm{Copy}}/T\), cùng \(n,p\). Đạt. \\
+09 & Binding nào giảm thời gian ổn định dưới PASSIVE? &
+Blocked, Blocked-opt, \(n=2^{20},2^{26}\), sáu mức \(p\), ba policy binding.
+Ghi thêm affinity guest. &
+Thời gian và mask guest, mốc chính \texttt{false}. Đạt. \\
+10 & Hợp nhất pha giúp lọc nhanh hơn Par3 và Seq ở đâu? &
+Seq, Par3, Fused. \(n\in\{2^{20},2^{23},2^{26}\}\), sáu mức \(p\) cho bản song song,
+\(r\in\{0,10,25,50,75,100\}\%\). &
+Thời gian, \(S,U\) và số giữ. Mốc Seq cùng \(n,r\) hoặc Par3 cùng \(n,p,r\). Đạt. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{TN01: Kiểm thử tính đúng}
+
+Hai suite lần lượt đạt \(\vthree{legacy}/\vthree{legacy}\) và
+\(\vthree{extended}/\vthree{extended}\) ca trên build đã khóa.
+Suite mở rộng kiểm tra thêm tổ hợp kích thước, chia tile và compaction, gồm đầu vào rỗng,
+khối cuối không đầy và biên tỷ lệ giữ. Driver kiểm tra đội khi làm nóng lần đầu,
+đối chiếu toàn bộ đầu ra ở lượt làm nóng đầu và lượt đo cuối, và kiểm tra số phần tử giữ
+qua từng lượt compaction. Tất cả đơn vị nguồn--block lưu trong Combined qua kiểm tra
+tính đúng và toàn vẹn, không có major fault trong vùng đo hoặc thay đổi bộ đếm swap.
+Kết quả xác nhận miền đã thử. Tràn số nguyên, in/out chồng lấn hay gọi đồng thời các
+kernel có scratch tĩnh nằm ngoài phạm vi đó.
+
+\section{Khả năng mở rộng và tối ưu kernel scan}\label{sec:exp-strong}
+
+\subsection{TN02: Ảnh hưởng của kích thước đầu vào}
+
+Ở cùng \(n,p\), so với Seq trả lời trực tiếp câu hỏi có đáng chia việc cho nhiều luồng.
+\Cref{fig:v3-size} trình bày thời gian tuyệt đối trên thang log. Với đầu vào nhỏ,
+thời gian Seq thấp và chi phí tổ chức team, đồng bộ hay đánh thức worker theo PASSIVE
+có thể chiếm tỷ trọng đáng kể. Ở đầu vào lớn, Blocked và Blocked-opt có một số điểm
+vượt Seq nhờ chia đoạn công việc và giảm độ dài chuỗi tích lũy trên mỗi luồng.
+Trái lại, Hillis--Steele thực hiện \(\Oh(n\log n)\) phép toán với nhiều lượt duyệt mảng.
+Blelloch có work tuyến tính nhưng vẫn đồng bộ theo các mức cây. Hai cơ chế đó phù hợp
+với thời gian cao hơn Seq trên đường đo, theo \cref{sec:alg-hs,sec:alg-blelloch}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{v3/TN02_size.pdf}
+\caption[TN02. Thời gian kernel theo kích thước.]{TN02. Trung vị thời gian kernel (ms) theo \(\log_2 n\) ở \(p=4,16\), cùng
+đường Seq \(p=1\). Hai nét là hai block đo và vùng tô là IQR.}
+\label{fig:v3-size}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption[TN02--TN04. Tỷ lệ và so sánh bảo thủ.]{TN02--TN04. So sánh ở \(p>1\). Median là trung vị của các tỷ lệ gộp trên
+từng lưới. Hai cột cuối áp dụng quy tắc bảo thủ. Nguồn: \texttt{matched\_ratios.csv}.}
+\label{tab:v3-scaling}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Phép so & Số cặp & Median \(S\) & Gộp \(S<1\) & Thắng chắc & Chậm chắc \\
+\midrule
+\vthree{scaling}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:v3-scaling} cho thấy 259/300 điểm TN02 ở \(p>1\) có tỷ lệ gộp dưới 1
+so Seq. Có 18 điểm thắng bảo thủ, thuộc Blocked hoặc Blocked-opt. Những điểm này tập
+trung ở các kích thước lớn trong lưới và đứt quãng theo \(n\), như
+\cref{tab:v3-crossovers}. Ví dụ Blocked tại \(n=2^{25},p=12\) đạt
+\(\vthree{size_example_bone}\times\) và \(\vthree{size_example_btwo}\times\)
+so Seq ở hai block. Vì vậy một khoảng kích thước đo có lợi có thể dùng để
+chọn ứng viên, nhưng chưa xác định được ngưỡng hòa vốn liên tục trên máy khác.
+
+\begin{table}[htbp]
+\centering
+\caption[TN02. Các kích thước thắng chắc Seq.]{TN02. Các số mũ \(d\) đã thắng bảo thủ Seq tại \(n=2^d\).
+Các tổ hợp thuật toán và \(p\) còn lại không có điểm thắng bảo thủ.
+Nguồn: \texttt{tn02\_strict\_win\_regions.csv}.}
+\label{tab:v3-crossovers}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Kernel & \(p\) & Số mũ \(d\) \\
+\midrule
+\vthree{crossovers}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{TN03: Strong scaling và hiệu suất song song}
+
+Giữ \(n\) cố định và thay \(p\) cho phép tách lợi ích chia việc của cùng kernel khỏi
+chênh lệch work giữa các thuật toán. Ví dụ, \code{omp scan} tại \(n=2^{23},p=4\)
+có self-speedup gộp \(\vthree{strong_example}\times\), nhưng một self-speedup cao chỉ nói rằng bản
+\(p=1\) của kernel đó chậm hơn bản \(p=4\). Khi so Seq, chi phí scratch của
+\code{omp scan} vẫn nằm trong phạm vi đã đo. \Cref{fig:v3-strong,fig:v3-eff}
+giữ hai baseline riêng để không nhầm hiệu quả mở rộng với lợi thế về latency.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{v3/TN03_strong.pdf}
+\caption[TN03. Speedup theo số luồng và baseline.]{TN03. Speedup (lần) theo số luồng, mốc Seq \(p=1\) ở hàng trên và cùng
+kernel \(p=1\) ở hàng dưới. Dải tô nối hai tỷ lệ block, nét chấm là \(S=p\) ở
+hàng self.}
+\label{fig:v3-strong}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption[TN03. Hiệu suất và thay đổi ở bước 14 lên 16 luồng.]{TN03 ở \(n=2^{26}\). Hiệu suất tại \(p=16\), \(p_*\) nhỏ nhất có
+median trong 5\% của cực tiểu riêng ở cả hai block, và thay đổi thời gian
+khi tăng từ 14 lên 16 luồng. Cặp số đọc theo block 1 / 2.}
+\label{tab:v3-strong}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Kernel & \(E_{\mathrm{self}}\) (\%) & \(E_{\mathrm{Seq}}\) (\%) & \(p_*\) & \(\Delta T\) (\%) \\
+\midrule
+\vthree{strong_detail}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Theo \cref{tab:v3-strong}, tăng từ 14 lên 16 luồng ở \(n=2^{26}\) làm Blocked-opt
+chậm thêm trong cả hai block, lần lượt \(10{,}07\%\) và \(7{,}09\%\). Blocked và
+\code{omp scan} đổi hướng giữa các block ở cùng bước. Mốc \(p_*\) mô tả vùng gần
+cực tiểu trong số \(p\) đã đo, không xác định điểm bão hòa phần cứng. Sự khác nhau
+giữa các kernel phù hợp với phân tích work--span ở \cref{sec:workspan} và giới hạn
+chia việc theo Amdahl ở \cref{sec:laws}. Trong phép đo thực, thay \(p\) còn đổi
+chi phí đồng bộ, lượng tổng khối cần đọc, truy cập cache và cạnh tranh băng thông.
+Không thể suy riêng tỉ phần code tuần tự từ wall-time.
+
+\subsection{TN04: Weak scaling và throughput}
+
+Khi mỗi luồng giữ \(L\) phần tử, tăng \(p\) làm tổng công việc và footprint tăng.
+Mọi điểm \(p>1\) trong lưới TN04 có thời gian gộp dài hơn mốc cùng kernel
+\(p=1,n=L\) (\cref{tab:v3-scaling}). Kết quả này mô tả latency. Throughput tổng
+có thể tăng nếu thời gian tăng chậm hơn lượng việc. Chẳng hạn tại \(L=2^{20},p=16\),
+\code{omp scan} cho throughput tổng tương đối \(1{,}553\times/1{,}377\times\),
+trong khi Copy ở dưới mốc một luồng trong block 1 và trên mốc đó trong block 2
+(\cref{tab:v3-weak-detail}). Cả hai đều xa mốc thời gian không đổi của weak scaling
+lý tưởng. Hai tải trên mỗi luồng trong \cref{fig:v3-weak} giúp phân biệt chi phí
+cố định ở tải nhỏ với chi phí phân chia tài nguyên ở tải lớn. Copy không có chuỗi
+phụ thuộc prefix nhưng vẫn chia sẻ hệ thống bộ nhớ. Các thuật toán cây có thêm
+đồng bộ theo mức khi \(n\) tăng. Dữ liệu TN04 tái sử dụng nguồn TN02 tại các khóa
+tương ứng.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{v3/TN04_weak.pdf}
+\caption[TN04. Hiệu suất weak và throughput tổng.]{TN04. Hiệu suất weak ở hàng trên và hệ số throughput tổng so
+\(T(L,1)\) ở hàng dưới, cho hai tải \(L\) theo cột. Nét chấm \(p\) là
+throughput lý tưởng. Dải tô nối hai tỷ lệ block.}
+\label{fig:v3-weak}
+\end{figure}
+
+\subsection{TN05: Đóng góp của từng kỹ thuật tối ưu}
+\label{sec:v3-optimizations}
+
+\paragraph{Chuỗi phiên bản.}
+TN05 giữ \(B_0\) và cùng lưới \(n,p\) trong các phép so. V0 gọi Blocked gốc, tính
+tổng đoạn, tạo offset cho đội rồi quét cục bộ. Năm bước tiếp theo nhằm vào các nút
+thắt khác nhau:
+\begin{enumerate}
+\item \textbf{V1: chia tile.} Chia đoạn dài thành các tile tuần tự để dữ liệu vừa
+đọc ở bước tính tổng có cơ hội còn trong cache khi ghi prefix. Việc mang carry
+qua tile và lặp lại đồng bộ làm tăng chi phí cố định. Median \(S\) của V1/V0
+là \(\vthree{step_v1_tiling}\times\); V1 chậm chắc ở tám trong chín tọa độ.
+Bước này đổi cả hình học lẫn đường điều phối, nên không cô lập được riêng hiệu ứng cache.
+\item \textbf{V2: padding.} Tách các tổng riêng sang dòng cache khác nhằm giảm false
+sharing khi ghi. Đổi lại, bảng tổng rải rộng hơn khi đọc. Median gần 1 và chỉ hai
+tọa độ thắng chắc. Dữ liệu thiếu bộ đếm coherence để quy riêng mức lợi cho padding.
+\item \textbf{V3: chỉ thị SIMD.} Thêm \code{omp simd reduction} vào vòng tính tổng
+cục bộ. Vòng ghi prefix vẫn có carry qua vòng lặp. Chỉ thị hướng tới giảm work
+vô hướng ở bước reduce, nhưng bảy trong chín cặp V3/V2 đổi hướng giữa block.
+\item \textbf{V4: offset riêng.} Mỗi worker tự đọc dãy tổng khối, lấy tổng của các
+khối trước và cập nhật carry. Cách này bỏ điểm chờ ngầm của \code{single}, nhưng
+đổi lại là \(\Oh(p^2)\) lượt xử lý tổng khối trên cả đội mỗi tile. Buffer đơn
+còn cần barrier trước khi tile sau ghi đè bảng. Median của V4/V3 gần 1,
+với sáu cặp đổi hướng.
+\item \textbf{V5: đệm kép.} Luân phiên hai bảng tổng. Worker có thể ghi sang bảng
+còn lại khi bảng hiện tại còn được đọc. Barrier công bố tổng ở tile kế tiếp
+giúp bảo đảm tái sử dụng an toàn. V5 bỏ barrier cuối tile của V4 và có lợi thế
+bảo thủ tại ba trong chín tọa độ.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{v3/TN05_evolution.pdf}
+\caption[TN05. Thời gian qua chuỗi V0--V5.]{TN05. Trung vị thời gian V0--V5 (ms) tại chín tổ hợp \(n,p\).
+Nét liền/đứt là block 1/2. IQR được tô quanh đường thời gian.}
+\label{fig:v3-evolution}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption[TN05. Chuỗi phiên bản, ablation và kernel gốc.]{TN05. Bước liên tiếp, phép bỏ từng kỹ thuật và hai kernel gốc.
+\(S=T_{\text{đối chứng}}/T_{\text{target}}\), mỗi hàng gồm chín tọa độ.
+Nguồn: \texttt{matched\_ratios.csv}, \texttt{tn=TN05}.}
+\label{tab:v3-optimizations}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Target / đối chứng & Median \(S\) & Thắng chắc & Chậm chắc & Đổi hướng \\
+\midrule
+\vthree{optimization}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Ablation trên nền V5.}
+\Cref{fig:v3-evolution,tab:v3-optimizations,fig:v3-ablation} phân biệt bước thay
+phiên bản với phép bỏ một kỹ thuật khỏi V5. Bỏ offset riêng trên nền V5 đưa
+\code{single} và đồng bộ ngầm trở lại, cho median lợi ích của V5 là
+\(\vthree{drop_private_offsets}\times\) và sáu thắng chắc. So với bỏ đệm kép,
+V5 đạt \(\vthree{drop_double_buffer}\times\) và ba thắng chắc.
+Bản bỏ đệm kép dùng cùng worker với V4, nên hai phép so này chia sẻ nguồn.
+Thành phần offset riêng có chi phí khác nhau ở nền đệm đơn và đệm kép.
+Các tỷ lệ ablation dùng đối chứng khác nhau và không thể nhân để dự báo lợi ích tổng.
+
+Khi bỏ pragma, GCC vẫn nhận ra reduction số nguyên. Assembly của cả V5 và
+\code{no\_simd\_pragma} đều có \code{vpaddq} trên thanh ghi YMM. So sánh này
+đánh giá hiệu ứng của pragma với build đã dùng. Nó chưa đo lợi ích của việc
+bật SIMD so với tắt toàn bộ vectorization, cũng chưa xác định số lệnh vector động.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{v3/TN05_ablation.pdf}
+\caption[TN05. Tỷ lệ V5 và các đối chứng.]{TN05. Mỗi ô ghi tỷ lệ \(T_{\text{đối chứng}}/T_{\mathrm{V5}}\) gộp tại một
+tọa độ \(n,p\). Màu biểu diễn log base 2 của tỷ lệ. Dấu sao chỉ khác biệt bảo thủ
+theo một trong hai hướng. Hàng cuối dùng Blocked-opt gốc.}
+\label{fig:v3-ablation}
+\end{figure}
+
+\paragraph{Đối chiếu kernel gốc.}
+So Blocked gốc, V5 có median \(S=\vthree{v5_vs_v0}\times\). So Blocked-opt gốc,
+median là \(\vthree{v5_vs_original}\times\), một thắng chắc và bốn cặp đổi hướng.
+Blocked-opt đã dùng tiling, padding, offset riêng và đệm kép. V5 đánh bại một
+đối chứng bị bỏ kỹ thuật không có nghĩa sẽ vượt một kernel gốc cũng có kỹ thuật đó.
+Khác biệt còn lại gồm đường truy cập và mã biên dịch của hai hiện thực. Kết quả
+ủng hộ một số cơ chế trong đúng cặp đối chứng, chưa xác định V5 là lựa chọn tốt nhất.
+
+\section{Kích thước khối, băng thông và bố trí luồng}\label{sec:exp-block}
+
+\subsection{TN07: Tile, barrier và phân chia công việc}
+
+Gọi \(B\) là số phần tử tối đa mỗi luồng trong một tile. Với \(n>0\), số phần tử
+danh định trong một tile là \(pB\), số tile \(K=\lceil n/(pB)\rceil\). Tile cuối
+có \(r_{\mathrm{tail}}=n-(K-1)pB\) phần tử, nên
+\(\lceil r_{\mathrm{tail}}/B\rceil\) luồng có đầu vào. Source Blocked-opt
+có một barrier explicit mỗi tile và một lần hội tụ ngầm khi ra khỏi vùng
+parallel. Do đó đếm được \(K\) lần barrier trên đội và một lần join,
+kể cả tile có luồng không nhận phần tử. Footprint input và output danh định
+là \(8pB\) byte mỗi phía, còn tile cuối là \(8r_{\mathrm{tail}}\) byte mỗi phía.
+
+\begin{table}[htbp]
+\centering\small
+\caption[TN07. Ví dụ phân chia tile và thời gian.]{TN07. Ví dụ ở \(p=16\) từ \texttt{tn07\_tile\_work.csv}. Mốc speedup
+là \(B_0=32\,768\) cùng \(n,p\) và block đo. Các cặp số đọc theo block 1 / 2.}
+\label{tab:v3-tiles}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(n\) & \(B\) & \(K\) & Luồng tile cuối & Thời gian (ms) & \(S\) so \(B_0\) \\
+\midrule
+\vthree{tiles}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{v3/TN07_tile_barriers.pdf}
+\caption[TN07. Thời gian Blocked-opt theo số tile.]{TN07. Thời gian Blocked-opt (ms) theo số tile \(K\), cũng là số barrier
+explicit theo source, ở ba kích thước và hai mức \(p\) minh họa. Cùng \(K\)
+có thể ứng với nhiều giá trị \(B\). Hai kiểu nét là hai block đo.}
+\label{fig:v3-tile}
+\end{figure}
+
+Trong \cref{tab:v3-tiles}, tại \(n=2^{26},p=16\), giảm \(B\) từ \(32\,768\) xuống 512 làm \(K\) tăng
+từ 128 lên \(8\,192\). Thời gian tăng mạnh trong cả hai block. Kịch bản
+này phù hợp với việc lặp nhiều vòng đồng bộ và nhiều lượt đọc tổng khối.
+Tại \(n=2^{20},p=16,B=524\,288\), chỉ có một tile nhưng hai worker có dữ liệu.
+So với \(B_0\) cùng \(n,p\), điểm này chậm hơn trong cả hai block.
+Các điểm minh họa và \cref{fig:v3-tile} cho thấy giảm số tile có thể đi kèm
+thay đổi locality và mức sử dụng luồng. Wall-time phản ánh tổng các hiệu ứng,
+không phải số đo thời gian chờ barrier.
+
+Trong \(\vthree{tile_total}\) cấu hình đã xét, có
+\(\vthree{tile_win}/\vthree{tile_offdefault}\) thắng chắc và
+\(\vthree{tile_loss}/\vthree{tile_offdefault}\) chậm chắc so \(B_0\).
+Kernel, \(n,p\), policy và block đo được khóa trong từng cặp. Kết quả hỗ trợ
+chọn \(B\) theo tọa độ, thay vì chọn một \(B\) tối ưu chung. Các
+\(\vthree{excluded_wrong_B_self_exports}\) tỷ lệ self cũ dùng mốc khác \(B\)
+đã được đánh dấu loại khỏi phân tích. TN07 dùng tỷ lệ so \(B_0\) thay cho self
+vì lưới thiếu mốc \(p=1\) cùng \(B\) cho các \(B\) khác mặc định.
+
+\subsection{TN08: Băng thông hiệu dụng so với Copy}
+
+Copy đọc và ghi phần tử liên tiếp, không có chuỗi phụ thuộc của prefix.
+TN08 dùng \(16n/T\) làm thước đo hiệu dụng chung. Với Blocked và Blocked-opt,
+đếm theo source có hai lượt đọc input và một lượt ghi output, xấp xỉ \(24n\)
+byte logic ngoài metadata. Lượt đọc lại có thể được cache phục vụ. Thước đo
+hiệu dụng này liên hệ với thảo luận roofline ở \cref{sec:roofline}, nhưng
+chưa đo lưu lượng qua DRAM hay xác định băng thông DRAM cực đại.
+
+\begin{table}[htbp]
+\centering
+\caption[TN08. Băng thông hiệu dụng và tỷ lệ so Copy.]{TN08 tại \(n=2^{26}\). Cực đại \(16n/T\) gộp theo \(p\) đã đo của từng
+kernel. Cột cuối dùng Copy tại đúng \(p\) của hàng. Nguồn: \texttt{bandwidth.csv}.}
+\label{tab:v3-copy}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Kernel & \(p\) & \(16n/T\) (GB/s) & \(T_{\mathrm{Copy}}/T\) \\
+\midrule
+\vthree{bandwidth}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:v3-copy} cho thấy khoảng cách với Copy còn lại ngay cả khi chọn
+điểm đạt cực đại riêng của từng scan. So có kiểm soát cần đọc cột cuối cùng \(p\),
+vì các cực đại không bắt buộc cùng số luồng. Xu hướng ở \cref{fig:v3-copy}
+phù hợp với vai trò của hệ thống bộ nhớ, cùng phần công việc phụ và đồng bộ của
+scan. Chưa xác định được phần đóng góp riêng của từng yếu tố.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{v3/TN08_copy.pdf}
+\caption[TN08. Băng thông hiệu dụng theo kích thước.]{TN08. \(16n/T\) theo \(\log_2 n\), đơn vị GB/s, cho Copy và hai kernel
+Blocked ở \(p=4,16\). Cùng policy. Nét liền/đứt biểu thị hai block đo.}
+\label{fig:v3-copy}
+\end{figure}
+
+\subsection{TN09: Binding trong WSL2}
+
+Giữ wait policy PASSIVE, TN09 so \texttt{close}/\texttt{spread} với
+\texttt{false} theo cùng \(n,p\), kernel và block đo. Có
+\(\vthree{bind_win}/\vthree{bind_total}\) so sánh thắng chắc, trong khi
+\(\vthree{bind_flip}/\vthree{bind_total}\) đổi hướng qua block.
+\Cref{fig:v3-bind} minh họa vì sao một policy có thể cho tỷ lệ cao ở một
+tọa độ mà vẫn chưa vững qua tọa độ khác. Nguồn \texttt{spread} ở TN09
+có probe riêng nên khác nguồn nền ở TN02. Mask ghi được mô tả affinity
+guest và chưa nhận diện di chuyển giữa nhân vật lý, loại P/E hoặc lịch host.
+Vì vậy kết quả chưa hỗ trợ chọn một policy thắng chung.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{v3/TN09_affinity.pdf}
+\caption[TN09. Tỷ lệ theo policy và số luồng.]{TN09 tại \(n=2^{26}\). Trục tung là \(T(\texttt{false})/T(\text{policy})\),
+trục hoành là số luồng. Marker phân biệt \texttt{close} và \texttt{spread},
+kiểu nét phân biệt block đo. Dải tô nối hai tỷ lệ block.}
+\label{fig:v3-bind}
+\end{figure}
+
+\section{Ứng dụng lọc phần tử bằng scan}\label{sec:exp-app}
+
+\subsection{TN10: Seq, Par3 và Fused}
+
+Ba hiện thực đều giữ thứ tự đầu vào. Seq đi một lượt và tăng vị trí ghi
+mỗi khi predicate đúng. Par3 chia thành ba vùng song song: tạo mảng cờ
+\texttt{flag}, dùng Blocked-opt quét cờ thành mảng vị trí \texttt{pos},
+sau đó scatter theo các vị trí đã tính. Hai mảng phụ kiểu int64 chiếm
+\(16n\) byte footprint logic. Việc tạo và đọc lại cờ, đọc và ghi vị trí,
+cùng việc vào và kết thúc nhiều vùng song song, tạo thêm công việc so với Seq.
+
+Fused giữ một vùng song song. Mỗi worker đếm phần tử đạt điều kiện trong
+đoạn của tile và ghi số đếm vào bảng có padding, luân phiên hai buffer.
+Barrier công bố số đếm. Mỗi worker tính offset từ số đếm các worker trước
+và carry, rồi đọc lại đầu vào để đánh giá predicate và ghi vào đoạn kết quả
+riêng. Cuối vùng, một worker công bố tổng số phần tử giữ lại. Cách này bỏ
+hai mảng phụ theo phần tử và các lượt đi qua chúng. Nó vẫn trả chi phí
+tính lại predicate, đọc bảng số đếm và đồng bộ theo tile, liên hệ với cơ chế
+scan chia tile ở \cref{sec:alg-tiled}.
+
+Với \(k\) phần tử giữ, đếm theo source cho Par3 khoảng \(8(6n+3k)\) byte.
+Ba phần tương ứng là \(2n\) lượt đọc/ghi tạo cờ, \(3n\) lượt đọc cờ và
+ghi vị trí khi scan, và \(n+3k\) lượt đọc/ghi scatter, mỗi lượt tính
+8 byte. Fused có khoảng \(8(2n+k)\) byte nếu dùng lại giá trị đầu vào
+trong lượt ghi, hoặc \(8(2n+2k)\) byte nếu tính thêm lần đọc khi gán.
+Các mô hình bỏ qua metadata và các truy cập đơn lẻ. Cache, write-allocate
+và codegen quyết định lượng truy cập bộ nhớ thực, nên không suy tỷ lệ
+DRAM traffic trực tiếp từ hai mô hình này.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{v3/TN10_fused_par3_heatmap.pdf}
+\caption[TN10. Fused so với Par3 trên toàn lưới.]{TN10. \(T_{\mathrm{Par3}}/T_{\mathrm{Fused}}\) gộp cho toàn bộ
+lưới \(n,p,r\). Mỗi cột trong một ô hình là tỷ lệ giữ, mỗi hàng là số luồng.
+Dấu sao đánh dấu nơi Fused thắng theo quy tắc bảo thủ.}
+\label{fig:v3-fusion}
+\end{figure}
+
+\Cref{fig:v3-fusion} cho thấy Fused nhanh hơn Par3 theo trung vị trong
+cả hai block ở \(\vthree{fused_both_blocks_faster}/\vthree{fused_coordinates}\)
+tọa độ. \(\vthree{fused_robust_faster}\) tọa độ đạt quy tắc bảo thủ.
+Trung vị các tỷ lệ gộp là \(\vthree{fused_median}\times\), khoảng
+\(\vthree{fused_minimum}\)--\(\vthree{fused_maximum}\) lần và IQR qua
+các tọa độ là \(\vthree{fused_iqr}\) lần. Đây là kết quả cải thiện
+so với pipeline song song Par3 ở cùng \(n,p,r\).
+
+\begin{table}[!htbp]
+\centering\small
+\caption[TN10. Fused và Par3 so với Seq.]{TN10. So từng kernel song song với Seq compaction \(p=1\) cùng \(n,r\).
+Nguồn: \texttt{tn10\_absolute\_vs\_seq.csv}.}
+\label{tab:v3-comp-seq}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Kernel & Số cặp & Median \(S\) & Nhanh hai block & Thắng chắc & Chậm chắc & Đổi hướng \\
+\midrule
+\vthree{comp_seq}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Khi baseline là vòng lặp Seq, Fused thắng chắc
+\(\vthree{fused_seq_win}/\vthree{fused_coordinates}\), Par3 thắng chắc
+\(\vthree{par3_seq_win}/\vthree{fused_coordinates}\) (\cref{tab:v3-comp-seq}).
+Tại \(n=2^{26},p=16\), Fused ở tỷ lệ giữ 50\% có \(S\) lần lượt khoảng
+\(3{,}273\times\) và \(3{,}387\times\), trong khi ở 0\% cả hai tỷ lệ
+đều dưới 1 (\cref{tab:v3-ret-detail}). Đầu vào nhỏ hoặc điều kiện lọc rất
+đơn giản tạo ít cơ hội bù chi phí team, barrier và lượt đánh giá lại
+predicate. Giảm được chi phí của Par3 vì vậy vẫn có thể để Fused chậm
+hơn Seq. Đây là lý do cần xem hai baseline độc lập.
+
+\Cref{fig:v3-retention} còn cho thấy \(S\) có thể tăng cùng với thời gian
+tuyệt đối của Fused khi Seq chậm đi mạnh hơn, như khi giữ từ 0\% lên 50\%
+trong lát trên. Retention thay đổi số lần ghi cũng như phân bố các nhánh.
+Chưa có số đo branch misses hoặc cache misses để tách tác động của từng
+cơ chế. Dữ liệu hỗ trợ chọn Fused thay Par3 trên lưới đã đo và chọn nó thay
+Seq tại những điểm qua so sánh bảo thủ, với \(n,p,r\) được nêu rõ.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{v3/TN10_compaction.pdf}
+\caption[TN10. Thời gian tuyệt đối và speedup theo tỷ lệ giữ.]{TN10 tại \(p=16\) cho Par3 và Fused. Hàng trên là thời gian kernel
+(ms) theo phần trăm giữ, có đường Seq \(p=1\) và dải IQR. Hàng dưới là
+speedup (lần) so Seq, dải tô nối hai tỷ lệ block.}
+\label{fig:v3-retention}
+\end{figure}
+
+\section{Độ ổn định và độ bất định}
+\label{sec:v3-uncertainty}
+
+\begin{table}[htbp]
+\centering
+\caption[Phân loại kết hợp Gap/CV.]{Phân loại kết hợp Gap/CV trên các nguồn đã đo của Combined. Tái tính
+từ \texttt{source\_pairs.csv} theo cùng ngưỡng của giao thức.}
+\label{tab:v3-quality}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Phân loại & Số nguồn \\
+\midrule
+\vthree{quality}
+\midrule
+Tổng & \(\vthree{independent_sources}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:v3-quality} cho thấy \(\vthree{pass_gap}\%\) nguồn đạt Gap và
+\(\vthree{pass_quality}\%\) đạt đồng thời Gap/CV. Một nguồn chỉ vướng CV
+khi ít nhất một block có CV vượt 20\%. Mẫu số dùng nguồn đo, không tính alias.
+Chênh lệch giữa \(\vthree{all_sources}\) nguồn ma trận và
+\(\vthree{independent_sources}\) nguồn của thống kê chính là
+\(\vthree{tn06_excluded}\) nguồn đã xác nhận nằm ngoài manifest Combined.
+Trong phần đã khóa, tất cả \(\vthree{blocks}\) nguồn--block đều đủ dữ liệu.
+Toàn bộ \(\vthree{high_gap}\) nguồn Gap cao vẫn nằm trong phân tích chính.
+Bỏ chúng theo kết quả thu được sẽ đổi thành phần mẫu và có thể che khuất
+các cấu hình nhạy với môi trường.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{v3/stability.pdf}
+\caption[Phân bố Gap và tỷ lệ vượt ngưỡng theo TN.]{Phân bố tích lũy Gap (\%) và tỷ lệ nguồn vượt 25\% theo TN sở hữu
+nguồn. Một alias vẫn được đếm trong nguồn gốc của nó.}
+\label{fig:v3-stability}
+\end{figure}
+
+\Cref{fig:v3-stability} cho thấy độ biến động phân bố không đều theo nhóm
+sở hữu nguồn. Để xem kết luận nhạy đến đâu, có thể tính lại trên lát cả
+hai phía đạt Gap/CV. Fused/Par3 giữ hướng trên
+\(\vthree{fusion_quality_n}\) cặp còn lại, với median
+\(\vthree{fusion_quality_sp}\times\) và cùng
+\(\vthree{fused_robust_faster}\) thắng chắc. Với V5 so Blocked-opt gốc,
+median toàn lưới \(\vthree{v5_vs_original}\times\) chuyển thành
+\(\vthree{original_quality_sp}\times\) khi còn
+\(\vthree{original_quality_n}\) cặp đạt Gap/CV. Lát kiểm tra này làm rõ
+tính nhạy của kết luận. Nó không thay mẫu chính và không cho biết nguyên
+nhân biến động.
+
+\section{Thảo luận tổng hợp}
+\label{sec:v3-discussion}
+
+\paragraph{Khi nào song song hóa có lợi?}
+Seq có work tuyến tính và tránh chi phí tổ chức đội. Ở \(n\) đủ lớn
+trong các miền đã đo, Blocked và Blocked-opt có thể rút ngắn latency nhờ
+chia các đoạn liên tiếp. Hillis--Steele và Blelloch minh họa hai mặt của
+\cref{sec:workspan}: work lớn có thể lấn át chia việc, còn work tuyến tính
+vẫn có thể đi kèm nhiều mức đồng bộ. Vì vậy một kernel có thể scale tốt
+so với phiên bản một luồng của chính nó nhưng chưa vượt Seq. Khi chọn
+hiện thực, dùng so Seq để quyết định có song song hóa. Khi chọn \(p\) cho
+kernel đã chọn, xem thời gian hai block và self-speedup. Dữ liệu không ủng hộ
+quy tắc luôn dùng số luồng tối đa.
+
+\paragraph{Vì sao \(p\) và \(B\) tương tác?}
+Thêm luồng có thể rút độ dài đoạn cục bộ nhưng đổi kích thước tile \(pB\),
+số lượt đọc partial sums, thành phần dự barrier và lượng tài nguyên bộ nhớ
+cạnh tranh. Tăng \(B\) góp phần giảm \(K\), song còn làm lớn working set mỗi
+luồng, ảnh hưởng khả năng đọc lại từ cache và có thể để luồng trống ở tile
+cuối. Những cơ chế này phù hợp với mô hình Amdahl và phân cấp bộ nhớ ở
+\cref{sec:laws,sec:arch}. Việc chọn \(p,B\) nên bắt đầu từ các tọa độ đã
+có ưu thế bảo thủ hoặc gần cực tiểu ở cả hai block. Không ngoại suy chúng
+thành điểm tối ưu chung khi đổi máy, tải hoặc policy.
+
+\paragraph{Ưu thế của thiết kế và giới hạn của bằng chứng.}
+Private offsets và đệm kép cho thấy lợi ích trong các đối chứng cụ thể
+vì thay điểm đồng bộ và cách tái sử dụng bảng tổng. Cùng một cơ chế có thể
+đi kèm chi phí mới khi thay nền triển khai. TN05 cho biết hiệu quả theo từng
+bước và từng nền, thay vì suy tổng lợi ích từ các hạng trùng lặp.
+Ở TN10, lợi thế Fused so Par3 giữ qua cả hai block trên toàn lưới.
+Loại bỏ mảng cờ và vị trí giải thích cơ chế khả dĩ, nhưng không định lượng
+được riêng DRAM, nhánh hay chi phí dựng team. Kết luận đủ vững để ưu tiên
+Fused trong các lựa chọn song song đã thử. Quyết định vượt Seq vẫn phụ thuộc
+vào \(n,p,r\), và khuyến nghị về binding hay tối ưu nhỏ cần kiểm chứng bổ sung.
+
+\section{Hạn chế và phạm vi chưa nghiệm thu}
+\label{sec:v3-limitations}
+
+Hai block chạy trên cùng một máy WSL2. Xáo trộn giúp giảm lệch thứ tự,
+song không khống chế hoàn toàn tải Windows, lập lịch guest/host, nhiệt
+độ hay xung. Cả hai block nằm trong một môi trường, và nhiều rep cùng
+process không tương đương nhiều phiên hoặc nhiều máy. Không có đối chứng
+Linux native cùng thiết kế để quy biến động riêng cho WSL2. Dữ liệu đo
+wall-time và kiểm tra tài nguyên, chưa có bộ đếm phần cứng đủ để phân giải
+DRAM, cache, nhánh, thời gian chờ barrier hay ánh xạ worker lên P/E.
+Kết quả còn giới hạn bởi một CPU lai, một build, seed đã khóa, kiểu int64
+và lưới \(n,p,B,r\) đã chọn. Footprint, cách cấp phát scratch và phân bố
+đầu vào khác có thể cho xu hướng khác.
+
+\paragraph{TN06: Thời gian theo pha.}
+Mục tiêu là phân giải thời gian reduce, đồng bộ, offset và scan trong V5.
+Phương pháp đối chiếu bản gắn mốc thời gian với V5 thường và dùng đối chứng
+cùng kernel để đánh giá mức nhiễu. Kiểm chứng chưa chứng minh được mức
+can thiệp và độ lặp đáp ứng tiêu chí đã khóa. TN06 vì vậy chưa nghiệm thu,
+\(\vthree{tn06_excluded}\) cấu hình chính thức chưa có timing, và chưa thể
+suy ra tỷ trọng pha của V5. Hồ sơ riêng \path{TN06_FINAL_STUDY.md} lưu phương
+pháp và bằng chứng chẩn đoán.

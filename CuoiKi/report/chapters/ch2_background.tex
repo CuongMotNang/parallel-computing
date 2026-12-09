@@ -255,9 +255,9 @@ thị và pha ``sử dụng'' sau chỉ thị (\cref{lst:omp-scan-intro}). Lập
 elem_t s = 0;
 #pragma omp parallel for reduction(inscan, +:s)
 for (size_t i = 0; i < n; i++) {
-    s += in[i];                 // pha cập nhật
+    s += in[i];                 // (*@pha cập nhật@*)
     #pragma omp scan inclusive(s)
-    out[i] = s;                 // pha sử dụng
+    out[i] = s;                 // (*@pha sử dụng@*)
 }
 \end{lstlisting}
 

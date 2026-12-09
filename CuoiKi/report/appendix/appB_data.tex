@@ -1,2 +1,116 @@
 \chapter{Số liệu thực nghiệm}
 \label{app:data}
+
+\section{Phạm vi dữ liệu và khóa truy vết}
+
+Thư mục nguồn là \path{experiments_v2/analysis_v3/} trong repository.
+Ma trận, binary, dữ liệu thô và nhật ký lần chạy nằm trong thư mục
+\path{experiments_v2/runs/} theo Run ID ghi ở \cref{sec:exp-env}.
+\Cref{tab:v3-coverage} tách yêu cầu logic, nguồn tự đo và alias.
+Nguồn phân biệt trong một TN có thể trùng nguồn của TN khác, nên cột
+cuối không cộng thành mẫu số toàn chiến dịch.
+
+\begin{table}[htbp]
+\centering
+\caption[Phạm vi Combined theo thí nghiệm timing.]{Phạm vi Combined theo TN timing, từ \texttt{coverage\_by\_TN.csv}.
+TN01 dùng kết quả suite; TN06 chưa nghiệm thu.}
+\label{tab:v3-coverage}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+TN & Yêu cầu logic & Nguồn tự đo & Alias & Nguồn phân biệt trong TN \\
+\midrule
+\vthree{coverage}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Để kiểm tra một điểm, lấy \path{config_id} và \path{baseline_config_id}
+từ \path{matched_ratios.csv}. Sau đó dùng \path{measure_id} của hai nguồn
+để truy các dòng cùng \path{block_id}, và dùng \path{attempt_id} để lấy
+lần thực thi được chấp nhận. Mỗi dòng thô còn có \path{rep_in_block}.
+\path{alias_map.csv} chỉ rõ yêu cầu logic nào dùng lại nguồn.
+Phép kiểm toán trước khi viết báo cáo kiểm tra
+\(\vthree{verified_baselines}\) hàng tỷ lệ và không phát hiện thiếu
+baseline trong phạm vi đã định nghĩa. \Cref{tab:v3-index} liệt kê các tệp theo phép phân tích.
+
+\begin{table}[htbp]
+\centering\small
+\caption[Chỉ mục kiểm tra số liệu.]{Chỉ mục kiểm tra số liệu. Tên tệp trong cột phải thuộc
+\texttt{analysis\_v3/tables/}, trừ khi ghi khác.}
+\label{tab:v3-index}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}X@{}}
+\toprule
+Phép phân tích & Tệp đầu vào dùng đối chiếu \\
+\midrule
+Phạm vi và TN01 & \path{audit.json}, \path{process_audit.csv}, \path{coverage_by_TN.csv} \\
+TN02--TN04 & \path{logical_timings.csv}, \path{tn02_tn03_efficiency.csv},
+\path{tn02_strict_win_regions.csv}, \path{scaling_plateau.csv},
+\path{tn03_thread_penalties.csv}, \path{weak_scaling.csv} \\
+TN05 và TN06 & \path{matched_ratios.csv}, \path{tn05_versions.csv},
+\path{assembly_checks.csv}; TN06 lưu riêng ở \path{analysis_v3/TN06_FINAL_STUDY.md} \\
+TN07--TN09 & \path{tn07_tile_work.csv}, \path{block_choice.csv}, \path{bandwidth.csv},
+\path{matched_ratios.csv} (\texttt{tn=TN09}), \path{legacy_baseline_exceptions.csv} \\
+TN10 & \path{tn10_fused_par3_grid.csv}, \path{tn10_fused_par3_groups.csv},
+\path{tn10_absolute_vs_seq.csv} \\
+Độ bất định & \path{source_pairs.csv}, \path{gap_cv_classes.csv},
+\path{sensitivity.csv}, \path{ranking_sensitivity.csv} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Các giá trị in trong bảng được sinh từ dữ liệu đã review và lưu sẵn ở
+\path{report/generated/v3_results.tex}. Script \path{build_v3_tables.py}
+đọc dữ liệu hiện có để tái tạo tệp này và \path{REPORT_EVIDENCE_MAP.csv},
+không gọi chương trình đo. Bản đồ lưu vị trí, trường, bộ lọc và nguồn
+của các số liệu. Các PDF vector dùng trong báo cáo là bản sao từ thư mục
+hình V3 và có thể đưa vào LaTeX trực tiếp.
+
+\section{Các lát số liệu bổ sung}
+
+\begin{table}[!htbp]
+\centering
+\caption[TN04. Hiệu suất theo block ở 16 luồng.]{TN04 tại \(L=2^{20}\), \(p=16\). Mốc là cùng kernel
+ở \(n=L,p=1\). Các cặp số đọc theo block 1 / 2.
+Nguồn: \texttt{weak\_scaling.csv}.}
+\label{tab:v3-weak-detail}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Kernel & Hiệu suất weak (\%) & Hệ số throughput tổng \\
+\midrule
+\vthree{weak_detail}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Thời gian lọc phần tử và hiệu suất strong scaling}
+
+Bảng dưới cung cấp thời gian tuyệt đối cho lát \(n=2^{26},p=16\) được thảo luận
+trong TN10. Cùng một hàng dùng chung Seq để tạo hai tỷ lệ. Hình cuối
+trình bày efficiency của TN03 theo hai baseline để đối chiếu với đường
+speedup ở \cref{fig:v3-strong}.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption[TN10. Thời gian và tỷ lệ tại 16 luồng.]{TN10 tại \(n=2^{26},p=16\) cho Fused và Par3. Mốc Seq cùng \(n\),
+tỷ lệ giữ và block. Các cặp số đọc theo block 1 / 2.
+Nguồn: \texttt{tn10\_absolute\_vs\_seq.csv}.}
+\label{tab:v3-ret-detail}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Giữ (\%) & Seq (ms) & Fused (ms) & Par3 (ms) & \(S_{\mathrm{Fused}}\) & \(S_{\mathrm{Par3}}\) \\
+\midrule
+\vthree{comp_time}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{v3/TN03_efficiency.pdf}
+\caption[TN03. Hiệu suất theo số luồng và baseline.]{TN03. Hiệu suất \(E=S/p\) theo số luồng tại ba kích thước,
+mốc Seq phía trên và self phía dưới. Nét liền/đứt biểu thị block đo
+1/2, dải tô nối hai tỷ lệ hiệu suất.}
+\label{fig:v3-eff}
+\end{figure}

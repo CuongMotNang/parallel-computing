@@ -1,0 +1,142 @@
+﻿report_location,result_or_label,report_value,artifact_path,selector_or_method
+Ch. 5 / Ch. 6 / Phụ lục B / Tóm tắt,independent_sources,1.071,experiments_v2/analysis_v3/tables/final_review_checks.json,independent_sources
+Ch. 5 / Ch. 6 / Phụ lục B / Tóm tắt,blocks,2.142,experiments_v2/analysis_v3/tables/final_review_checks.json,blocks
+Ch. 5 / Ch. 6 / Phụ lục B / Tóm tắt,reps,21.420,experiments_v2/analysis_v3/tables/final_review_checks.json,reps
+Ch. 5 / Ch. 6 / Phụ lục B / Tóm tắt,logical_configurations,1.423,experiments_v2/analysis_v3/tables/final_review_checks.json,logical_configurations
+Ch. 5 / Ch. 6 / Phụ lục B / Tóm tắt,aliases,352,experiments_v2/analysis_v3/tables/final_review_checks.json,aliases
+Ch. 5 / Ch. 6 / Phụ lục B / Tóm tắt,high_gap,200,experiments_v2/analysis_v3/tables/final_review_checks.json,high_gap
+Ch. 5 / Ch. 6 / Phụ lục B / Tóm tắt,verified_baselines,2.229,experiments_v2/analysis_v3/tables/final_review_checks.json,verified_baselines
+Ch. 5 / Ch. 6 / Phụ lục B / Tóm tắt,missing_baselines,0,experiments_v2/analysis_v3/tables/final_review_checks.json,missing_baselines
+Ch. 5 / Ch. 6 / Phụ lục B / Tóm tắt,excluded_wrong_B_self_exports,495,experiments_v2/analysis_v3/tables/final_review_checks.json,excluded_wrong_B_self_exports
+Ch. 5,all_sources,1.086,experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/protocol/FINAL_EXPERIMENT_MATRIX_V3.csv | experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/manifest.json,Ma trận đầy đủ; TN06 ngoài scope Combined
+Ch. 5,all_logical,1.438,experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/protocol/FINAL_EXPERIMENT_MATRIX_V3.csv | experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/manifest.json,Ma trận đầy đủ; TN06 ngoài scope Combined
+Ch. 5,tn06_excluded,15,experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/protocol/FINAL_EXPERIMENT_MATRIX_V3.csv | experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/manifest.json,Ma trận đầy đủ; TN06 ngoài scope Combined
+TN01 / Ch. 6,legacy,945,experiments_v2/analysis_v3/tables/audit.json,output_verified.legacy.summary
+TN01 / Ch. 6,extended,51.940,experiments_v2/analysis_v3/tables/audit.json,output_verified.extended.summary
+Môi trường và giao thức,warmups,4.284,experiments_v2/analysis_v3/tables/audit.json,warmups
+Phụ lục B,coverage[1],TN02 | 444 | 444 | 0 | 444,experiments_v2/analysis_v3/tables/coverage_by_TN.csv,tn=TN02
+Phụ lục B,coverage[2],TN03 | 230 | 75 | 155 | 230,experiments_v2/analysis_v3/tables/coverage_by_TN.csv,tn=TN03
+Phụ lục B,coverage[3],TN04 | 60 | 0 | 60 | 60,experiments_v2/analysis_v3/tables/coverage_by_TN.csv,tn=TN04
+Phụ lục B,coverage[4],TN05 | 108 | 81 | 27 | 99,experiments_v2/analysis_v3/tables/coverage_by_TN.csv,tn=TN05
+Phụ lục B,coverage[5],TN07 | 180 | 165 | 15 | 180,experiments_v2/analysis_v3/tables/coverage_by_TN.csv,tn=TN07
+Phụ lục B,coverage[6],TN08 | 95 | 0 | 95 | 95,experiments_v2/analysis_v3/tables/coverage_by_TN.csv,tn=TN08
+Phụ lục B,coverage[7],TN09 | 72 | 72 | 0 | 72,experiments_v2/analysis_v3/tables/coverage_by_TN.csv,tn=TN09
+Phụ lục B,coverage[8],TN10 | 234 | 234 | 0 | 234,experiments_v2/analysis_v3/tables/coverage_by_TN.csv,tn=TN10
+Ch. 6,tn03_below,100,experiments_v2/analysis_v3/tables/matched_ratios.csv,TN03; self; p>1; below
+Ch. 6,tn03_total,200,experiments_v2/analysis_v3/tables/matched_ratios.csv,TN03; self; p>1; total
+Ch. 6,tn04_below,48,experiments_v2/analysis_v3/tables/matched_ratios.csv,TN04; weak; p>1; below
+Ch. 6,tn04_total,48,experiments_v2/analysis_v3/tables/matched_ratios.csv,TN04; weak; p>1; total
+TN02–TN04,scaling[1],"TN02 / Seq | 300 | $0,170$ | 259 | 18 | 135",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN02; metric=seq; p>1
+TN02–TN04,scaling[2],"TN03 / Seq | 200 | $0,134$ | 180 | 7 | 87",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN03; metric=seq; p>1
+TN02–TN04,scaling[3],"TN03 / self | 200 | $0,987$ | 100 | 71 | 32",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN03; metric=self; p>1
+TN02–TN04,scaling[4],"TN04 / weak | 48 | $0,099$ | 48 | 0 | 23",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN04; metric=weak; p>1
+TN02,size_example_bone,"1,318",experiments_v2/analysis_v3/tables/matched_ratios.csv,config_id=V3-TN02-53d3298d5e4c4294356a; seq; S1
+TN02,size_example_btwo,"1,391",experiments_v2/analysis_v3/tables/matched_ratios.csv,config_id=V3-TN02-53d3298d5e4c4294356a; seq; S2
+TN03,strong_example,"3,162",experiments_v2/analysis_v3/tables/matched_ratios.csv,config_id=V3-TN03-d54a6df4ad989f3c05a5; self; Sp
+TN02,crossovers[1],"Blocked | 12 | 24, 25, 26",experiments_v2/analysis_v3/tables/tn02_strict_win_regions.csv,algo=blocked; p=12; tested_powers_won
+TN02,crossovers[2],"Blocked | 16 | 24, 25, 26, 27",experiments_v2/analysis_v3/tables/tn02_strict_win_regions.csv,algo=blocked; p=16; tested_powers_won
+TN02,crossovers[3],"Blocked | 4 | 24, 25, 27",experiments_v2/analysis_v3/tables/tn02_strict_win_regions.csv,algo=blocked; p=4; tested_powers_won
+TN02,crossovers[4],"Blocked | 8 | 22, 25, 27",experiments_v2/analysis_v3/tables/tn02_strict_win_regions.csv,algo=blocked; p=8; tested_powers_won
+TN02,crossovers[5],Blocked-opt | 12 | 23,experiments_v2/analysis_v3/tables/tn02_strict_win_regions.csv,algo=blocked_opt; p=12; tested_powers_won
+TN02,crossovers[6],"Blocked-opt | 16 | 22, 25",experiments_v2/analysis_v3/tables/tn02_strict_win_regions.csv,algo=blocked_opt; p=16; tested_powers_won
+TN02,crossovers[7],Blocked-opt | 4 | 25,experiments_v2/analysis_v3/tables/tn02_strict_win_regions.csv,algo=blocked_opt; p=4; tested_powers_won
+TN02,crossovers[8],Blocked-opt | 8 | 27,experiments_v2/analysis_v3/tables/tn02_strict_win_regions.csv,algo=blocked_opt; p=8; tested_powers_won
+Phụ lục B,weak_detail[1],"Blelloch | $5,201 / 4,697$ | $0,832 / 0,751$",experiments_v2/analysis_v3/tables/weak_scaling.csv,"per_thread=1048576; p=16; algo=blelloch; S1/S2, aggregate_scaling1/2"
+Phụ lục B,weak_detail[2],"Blocked | $6,468 / 5,504$ | $1,035 / 0,881$",experiments_v2/analysis_v3/tables/weak_scaling.csv,"per_thread=1048576; p=16; algo=blocked; S1/S2, aggregate_scaling1/2"
+Phụ lục B,weak_detail[3],"Blocked-opt | $6,029 / 4,083$ | $0,965 / 0,653$",experiments_v2/analysis_v3/tables/weak_scaling.csv,"per_thread=1048576; p=16; algo=blocked_opt; S1/S2, aggregate_scaling1/2"
+Phụ lục B,weak_detail[4],"Copy | $4,201 / 6,988$ | $0,672 / 1,118$",experiments_v2/analysis_v3/tables/weak_scaling.csv,"per_thread=1048576; p=16; algo=copy; S1/S2, aggregate_scaling1/2"
+Phụ lục B,weak_detail[5],"Hillis--Steele | $3,915 / 4,934$ | $0,626 / 0,789$",experiments_v2/analysis_v3/tables/weak_scaling.csv,"per_thread=1048576; p=16; algo=hillis_steele; S1/S2, aggregate_scaling1/2"
+Phụ lục B,weak_detail[6],"omp scan | $9,708 / 8,608$ | $1,553 / 1,377$",experiments_v2/analysis_v3/tables/weak_scaling.csv,"per_thread=1048576; p=16; algo=omp_scan; S1/S2, aggregate_scaling1/2"
+TN03,strong_detail[1],"Blelloch | $8,260 / 7,905$ | $0,829 / 0,809$ | 4 | $6,517 / 3,491$",experiments_v2/analysis_v3/tables/tn02_tn03_efficiency.csv | experiments_v2/analysis_v3/tables/scaling_plateau.csv | experiments_v2/analysis_v3/tables/tn03_thread_penalties.csv,n=67108864; algo=blelloch; E1/E2 p=16; plateau; time_increase 14→16
+TN03,strong_detail[2],"Blocked | $10,448 / 10,229$ | $7,383 / 6,726$ | 10 | $-1,564 / 7,238$",experiments_v2/analysis_v3/tables/tn02_tn03_efficiency.csv | experiments_v2/analysis_v3/tables/scaling_plateau.csv | experiments_v2/analysis_v3/tables/tn03_thread_penalties.csv,n=67108864; algo=blocked; E1/E2 p=16; plateau; time_increase 14→16
+TN03,strong_detail[3],"Blocked-opt | $7,716 / 7,086$ | $6,184 / 6,048$ | 12 | $10,069 / 7,090$",experiments_v2/analysis_v3/tables/tn02_tn03_efficiency.csv | experiments_v2/analysis_v3/tables/scaling_plateau.csv | experiments_v2/analysis_v3/tables/tn03_thread_penalties.csv,n=67108864; algo=blocked_opt; E1/E2 p=16; plateau; time_increase 14→16
+TN03,strong_detail[4],"Hillis--Steele | $8,330 / 9,064$ | $0,304 / 0,315$ | 4 | $6,327 / -3,577$",experiments_v2/analysis_v3/tables/tn02_tn03_efficiency.csv | experiments_v2/analysis_v3/tables/scaling_plateau.csv | experiments_v2/analysis_v3/tables/tn03_thread_penalties.csv,n=67108864; algo=hillis_steele; E1/E2 p=16; plateau; time_increase 14→16
+TN03,strong_detail[5],"omp scan | $15,928 / 18,789$ | $4,105 / 3,996$ | 8 | $-7,546 / 4,037$",experiments_v2/analysis_v3/tables/tn02_tn03_efficiency.csv | experiments_v2/analysis_v3/tables/scaling_plateau.csv | experiments_v2/analysis_v3/tables/tn03_thread_penalties.csv,n=67108864; algo=omp_scan; E1/E2 p=16; plateau; time_increase 14→16
+TN05 / Ch. 6,step_v1_tiling,"0,589",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN05; metric=step_v1_tiling; median(Sp) qua 9 tọa độ
+TN05 / Ch. 6,step_v2_padding,"1,015",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN05; metric=step_v2_padding; median(Sp) qua 9 tọa độ
+TN05 / Ch. 6,step_v3_pragma,"1,012",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN05; metric=step_v3_pragma; median(Sp) qua 9 tọa độ
+TN05 / Ch. 6,step_v4_private_offsets,"0,997",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN05; metric=step_v4_private_offsets; median(Sp) qua 9 tọa độ
+TN05 / Ch. 6,step_v5_double_buffer,"1,490",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN05; metric=step_v5_double_buffer; median(Sp) qua 9 tọa độ
+TN05 / Ch. 6,drop_tiling,"0,908",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN05; metric=drop_tiling; median(Sp) qua 9 tọa độ
+TN05 / Ch. 6,drop_padding,"1,119",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN05; metric=drop_padding; median(Sp) qua 9 tọa độ
+TN05 / Ch. 6,drop_pragma,"1,084",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN05; metric=drop_pragma; median(Sp) qua 9 tọa độ
+TN05 / Ch. 6,drop_private_offsets,"1,436",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN05; metric=drop_private_offsets; median(Sp) qua 9 tọa độ
+TN05 / Ch. 6,drop_double_buffer,"1,490",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN05; metric=drop_double_buffer; median(Sp) qua 9 tọa độ
+TN05 / Ch. 6,v5_vs_v0,"0,952",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN05; metric=v5_vs_v0; median(Sp) qua 9 tọa độ
+TN05 / Ch. 6,v5_vs_original,"0,971",experiments_v2/analysis_v3/tables/matched_ratios.csv,TN05; metric=v5_vs_original; median(Sp) qua 9 tọa độ
+TN05,optimization[1],V1 / V0 | \(\vthree{step_v1_tiling}\) | 0 | 8 | 0,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN05; metric=step_v1_tiling; median Sp, thắng/thua chắc, đổi hướng"
+TN05,optimization[2],V2 / V1 | \(\vthree{step_v2_padding}\) | 2 | 0 | 2,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN05; metric=step_v2_padding; median Sp, thắng/thua chắc, đổi hướng"
+TN05,optimization[3],V3 / V2 | \(\vthree{step_v3_pragma}\) | 0 | 0 | 7,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN05; metric=step_v3_pragma; median Sp, thắng/thua chắc, đổi hướng"
+TN05,optimization[4],V4 / V3 | \(\vthree{step_v4_private_offsets}\) | 0 | 0 | 6,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN05; metric=step_v4_private_offsets; median Sp, thắng/thua chắc, đổi hướng"
+TN05,optimization[5],V5 / V4 | \(\vthree{step_v5_double_buffer}\) | 3 | 0 | 1,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN05; metric=step_v5_double_buffer; median Sp, thắng/thua chắc, đổi hướng"
+TN05,optimization[6],V5 / bỏ tiling | \(\vthree{drop_tiling}\) | 0 | 1 | 2,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN05; metric=drop_tiling; median Sp, thắng/thua chắc, đổi hướng"
+TN05,optimization[7],V5 / bỏ padding | \(\vthree{drop_padding}\) | 1 | 0 | 5,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN05; metric=drop_padding; median Sp, thắng/thua chắc, đổi hướng"
+TN05,optimization[8],V5 / bỏ pragma | \(\vthree{drop_pragma}\) | 0 | 0 | 4,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN05; metric=drop_pragma; median Sp, thắng/thua chắc, đổi hướng"
+TN05,optimization[9],V5 / bỏ offset riêng | \(\vthree{drop_private_offsets}\) | 6 | 0 | 0,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN05; metric=drop_private_offsets; median Sp, thắng/thua chắc, đổi hướng"
+TN05,optimization[10],V5 / bỏ đệm kép | \(\vthree{drop_double_buffer}\) | 3 | 0 | 1,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN05; metric=drop_double_buffer; median Sp, thắng/thua chắc, đổi hướng"
+TN05,optimization[11],V5 / Blocked gốc | \(\vthree{v5_vs_v0}\) | 1 | 0 | 4,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN05; metric=v5_vs_v0; median Sp, thắng/thua chắc, đổi hướng"
+TN05,optimization[12],V5 / Blocked-opt gốc | \(\vthree{v5_vs_original}\) | 1 | 0 | 4,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN05; metric=v5_vs_original; median Sp, thắng/thua chắc, đổi hướng"
+TN07 / Ch. 6,tile_total,180,experiments_v2/analysis_v3/tables/tn07_tile_work.csv,toàn lưới hoặc B khác baseline_B
+TN07 / Ch. 6,tile_offdefault,165,experiments_v2/analysis_v3/tables/tn07_tile_work.csv,toàn lưới hoặc B khác baseline_B
+TN07 / Ch. 6,tile_win,17,experiments_v2/analysis_v3/tables/tn07_tile_work.csv,toàn lưới hoặc B khác baseline_B
+TN07 / Ch. 6,tile_loss,40,experiments_v2/analysis_v3/tables/tn07_tile_work.csv,toàn lưới hoặc B khác baseline_B
+TN07,tiles[1],"$2^{20}$ | $524\,288$ | $1$ | 2 | $1,089 / 0,948$ | $0,774 / 0,851$",experiments_v2/analysis_v3/tables/tn07_tile_work.csv,"measure_id=V3-TN07-ac9d0c02f178c2a0064c; p=16; B=524288; K, last_tile_active_threads, median_ms, S1/S2"
+TN07,tiles[2],"$2^{26}$ | $512$ | $8\,192$ | 16 | $1259,616 / 1527,598$ | $0,047 / 0,039$",experiments_v2/analysis_v3/tables/tn07_tile_work.csv,"measure_id=V3-TN07-05daa601b2b91a3461f0; p=16; B=512; K, last_tile_active_threads, median_ms, S1/S2"
+TN07,tiles[3],"$2^{26}$ | $32\,768$ | $128$ | 16 | $59,727 / 59,363$ | $1,000 / 1,000$",experiments_v2/analysis_v3/tables/tn07_tile_work.csv,"measure_id=V3-TN02-3ffb0181df9fc8dc29fb; p=16; B=32768; K, last_tile_active_threads, median_ms, S1/S2"
+TN07,tiles[4],"$2^{26}$ | $524\,288$ | $8$ | 16 | $53,889 / 49,965$ | $1,108 / 1,188$",experiments_v2/analysis_v3/tables/tn07_tile_work.csv,"measure_id=V3-TN07-7a98f62bf553a82209c2; p=16; B=524288; K, last_tile_active_threads, median_ms, S1/S2"
+TN08,bandwidth[1],"Seq | 1 | $18,238$ | $0,937$",experiments_v2/analysis_v3/tables/bandwidth.csv,n=67108864; block_id=pooled; max effective_GB_s theo p; measure_id=V3-TN02-c1f8f40c42f8692276b6
+TN08,bandwidth[2],"Copy | 4 | $35,136$ | $1,000$",experiments_v2/analysis_v3/tables/bandwidth.csv,n=67108864; block_id=pooled; max effective_GB_s theo p; measure_id=V3-TN02-acfa71e5889798e5a7cf
+TN08,bandwidth[3],"Blocked | 12 | $21,310$ | $0,764$",experiments_v2/analysis_v3/tables/bandwidth.csv,n=67108864; block_id=pooled; max effective_GB_s theo p; measure_id=V3-TN02-4a3c1ce14e4daae3071c
+TN08,bandwidth[4],"Blocked-opt | 12 | $20,724$ | $0,743$",experiments_v2/analysis_v3/tables/bandwidth.csv,n=67108864; block_id=pooled; max effective_GB_s theo p; measure_id=V3-TN02-7b02a63e229712ddbf6e
+TN09,bind_total,48,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN09; bind_false; close/spread cùng n,p,measurement block"
+TN09,bind_win,5,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN09; bind_false; close/spread cùng n,p,measurement block"
+TN09,bind_flip,23,experiments_v2/analysis_v3/tables/matched_ratios.csv,"TN09; bind_false; close/spread cùng n,p,measurement block"
+TN10 / Ch. 6 / Tóm tắt,fused_coordinates,108,experiments_v2/analysis_v3/tables/tn10_fused_par3_groups.csv,group=all; coordinates
+TN10 / Ch. 6 / Tóm tắt,fused_both_blocks_faster,108,experiments_v2/analysis_v3/tables/tn10_fused_par3_groups.csv,group=all; both_blocks_faster
+TN10 / Ch. 6 / Tóm tắt,fused_robust_faster,76,experiments_v2/analysis_v3/tables/tn10_fused_par3_groups.csv,group=all; robust_faster
+TN10 / Ch. 6 / Tóm tắt,fused_median,"1,999",experiments_v2/analysis_v3/tables/tn10_fused_par3_groups.csv,group=all; median
+TN10 / Ch. 6 / Tóm tắt,fused_minimum,"1,198",experiments_v2/analysis_v3/tables/tn10_fused_par3_groups.csv,group=all; minimum
+TN10 / Ch. 6 / Tóm tắt,fused_maximum,"3,321",experiments_v2/analysis_v3/tables/tn10_fused_par3_groups.csv,group=all; maximum
+TN10 / Ch. 6 / Tóm tắt,fused_iqr,"0,922",experiments_v2/analysis_v3/tables/tn10_fused_par3_groups.csv,group=all; iqr
+TN10 / Ch. 6 / Tóm tắt,fused_seq_win,30,experiments_v2/analysis_v3/tables/tn10_absolute_vs_seq.csv,algo=fused; robust_faster=True
+TN10 / Ch. 6 / Tóm tắt,par3_seq_win,8,experiments_v2/analysis_v3/tables/tn10_absolute_vs_seq.csv,algo=par3; robust_faster=True
+TN10,comp_seq[1],"Fused | 108 | $0,964$ | 47 | 30 | 26 | 13",experiments_v2/analysis_v3/tables/tn10_absolute_vs_seq.csv,algo=fused; toàn lưới
+TN10,comp_seq[2],"Par3 | 108 | $0,575$ | 17 | 8 | 46 | 10",experiments_v2/analysis_v3/tables/tn10_absolute_vs_seq.csv,algo=par3; toàn lưới
+Phụ lục B,comp_time[1],"0 | $33,812 / 37,662$ | $38,847 / 39,833$ | $123,512 / 99,014$ | $0,870 / 0,945$ | $0,274 / 0,380$",experiments_v2/analysis_v3/tables/tn10_absolute_vs_seq.csv,n=67108864; p=16; retention=0; baseline Seq; *_ms1/2 và S1/S2
+Phụ lục B,comp_time[2],"10 | $96,577 / 100,868$ | $41,958 / 48,061$ | $133,311 / 135,635$ | $2,302 / 2,099$ | $0,724 / 0,744$",experiments_v2/analysis_v3/tables/tn10_absolute_vs_seq.csv,n=67108864; p=16; retention=10; baseline Seq; *_ms1/2 và S1/S2
+Phụ lục B,comp_time[3],"25 | $164,918 / 164,004$ | $58,806 / 55,959$ | $145,483 / 156,020$ | $2,804 / 2,931$ | $1,134 / 1,051$",experiments_v2/analysis_v3/tables/tn10_absolute_vs_seq.csv,n=67108864; p=16; retention=25; baseline Seq; *_ms1/2 và S1/S2
+Phụ lục B,comp_time[4],"50 | $249,523 / 252,417$ | $76,243 / 74,528$ | $163,555 / 153,989$ | $3,273 / 3,387$ | $1,526 / 1,639$",experiments_v2/analysis_v3/tables/tn10_absolute_vs_seq.csv,n=67108864; p=16; retention=50; baseline Seq; *_ms1/2 và S1/S2
+Phụ lục B,comp_time[5],"75 | $163,670 / 167,748$ | $61,666 / 77,629$ | $157,876 / 169,548$ | $2,654 / 2,161$ | $1,037 / 0,989$",experiments_v2/analysis_v3/tables/tn10_absolute_vs_seq.csv,n=67108864; p=16; retention=75; baseline Seq; *_ms1/2 và S1/S2
+Phụ lục B,comp_time[6],"100 | $62,130 / 61,628$ | $64,928 / 52,464$ | $151,002 / 169,998$ | $0,957 / 1,175$ | $0,411 / 0,363$",experiments_v2/analysis_v3/tables/tn10_absolute_vs_seq.csv,n=67108864; p=16; retention=100; baseline Seq; *_ms1/2 và S1/S2
+Độ bất định,fusion_quality_n,77,experiments_v2/analysis_v3/tables/sensitivity.csv,fused_vs_par3; gap_and_cv; N
+Độ bất định,fusion_quality_sp,"1,989",experiments_v2/analysis_v3/tables/sensitivity.csv,fused_vs_par3; gap_and_cv; Sp_median
+Độ bất định,original_quality_n,6,experiments_v2/analysis_v3/tables/sensitivity.csv,v5_vs_original; gap_and_cv; N
+Độ bất định,original_quality_sp,"1,055",experiments_v2/analysis_v3/tables/sensitivity.csv,v5_vs_original; gap_and_cv; Sp_median
+Độ bất định,quality[1],Đạt cả Gap và CV | 772,experiments_v2/analysis_v3/tables/source_pairs.csv,"gap>0.25=False; max(cv1,cv2)>0.20=False"
+Độ bất định,quality[2],Chỉ trượt CV | 99,experiments_v2/analysis_v3/tables/source_pairs.csv,"gap>0.25=False; max(cv1,cv2)>0.20=True"
+Độ bất định,quality[3],Chỉ trượt Gap | 157,experiments_v2/analysis_v3/tables/source_pairs.csv,"gap>0.25=True; max(cv1,cv2)>0.20=False"
+Độ bất định,quality[4],Trượt cả hai | 43,experiments_v2/analysis_v3/tables/source_pairs.csv,"gap>0.25=True; max(cv1,cv2)>0.20=True"
+Độ bất định / Ch. 6,pass_gap,"81,33",experiments_v2/analysis_v3/tables/source_pairs.csv,871/1071 nguồn
+Độ bất định / Ch. 6,pass_quality,"72,08",experiments_v2/analysis_v3/tables/source_pairs.csv,772/1071 nguồn
+Môi trường / Thiết kế,Cấu hình và giao thức,"compiler, runtime, vCPU, lịch, p/n/B, seed, warm-up, guard",experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/manifest.json | experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/build.json | experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/protocol/EXPERIMENT_PROTOCOL_V3.md | experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/protocol/FINAL_EXPERIMENT_MATRIX_V3.csv,"runtime, build, seal, các chiều CSV của từng TN"
+Bảng môi trường,"Hệ điều hành, CPU, RAM, libgomp và cờ build","Windows/WSL2; 12 nhân, 16 luồng và 16 GiB danh định; 7,57 GiB guest",report/generated/v3_host_inventory.json | experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/sessions/d6ec3648ebcb43efa6fc4f7dafcc4ae3/before.json | experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/logs/build-eab6e780.log,CIM được đọc lúc cập nhật; guest memory.bytes.MemTotal/2^30; effective flags trong build log
+TN01,Input và phạm vi timer,mix64; compact_input; validate_output,experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/source/experiments_v2/src/bench.c | experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/source/experiments_v2/src/kernels.c,mix64; compact_input; validate_output
+TN05,Cơ chế và SIMD,bản đồ worker; nhánh compile; các barrier,experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/source/experiments_v2/src/kernels.c | experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/source/experiments_v2/src/tiled.inc,bản đồ worker; nhánh compile; các barrier
+TN10,Driver compaction,Ánh xạ Seq/Par3/Fused vào implementation gốc,experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/source/experiments_v2/src/compaction.c,Ánh xạ Seq/Par3/Fused vào implementation gốc
+TN05,SIMD,vpaddq YMM ở V5 và no_simd_pragma,experiments_v2/analysis_v3/tables/assembly_checks.csv,has_ymm_reduce
+TN06,Gate,Chưa nghiệm thu; chưa đo 15 cấu hình chính thức,experiments_v2/analysis_v3/TN06_FINAL_STUDY.md,Kết luận và đối chứng
+TN07,Barrier,K explicit và một join,experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/source/src/scan.c,scan_blocked_opt
+TN10,Mô hình logic,Đọc/ghi dẫn đến 8(6n+3k) và 8(2n+k) hoặc 8(2n+2k),experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/source/src/compact.c | experiments_v2/runs/20261209T021743Z-v3-combined-c26893a2/source/src/scan.c,"compact_* và scan_blocked_opt; đếm theo source, không phải DRAM"
+TN07,Tỷ lệ legacy loại trừ,Các tỷ lệ self lệch B không được dùng,experiments_v2/analysis_v3/tables/legacy_baseline_exceptions.csv,action=do_not_use
+fig:v3-size,TN02_size,PDF vector,experiments_v2/analysis_v3/figures/TN02_size.pdf,Bản sao SHA-256 trùng artifact
+fig:v3-strong,TN03_strong,PDF vector,experiments_v2/analysis_v3/figures/TN03_strong.pdf,Bản sao SHA-256 trùng artifact
+fig:v3-eff,TN03_efficiency,PDF vector,experiments_v2/analysis_v3/figures/TN03_efficiency.pdf,Bản sao SHA-256 trùng artifact
+fig:v3-weak,TN04_weak,PDF vector,experiments_v2/analysis_v3/figures/TN04_weak.pdf,Bản sao SHA-256 trùng artifact
+fig:v3-evolution,TN05_evolution,PDF vector,experiments_v2/analysis_v3/figures/TN05_evolution.pdf,Bản sao SHA-256 trùng artifact
+fig:v3-ablation,TN05_ablation,PDF vector,experiments_v2/analysis_v3/figures/TN05_ablation.pdf,Bản sao SHA-256 trùng artifact
+fig:v3-tile,TN07_tile_barriers,PDF vector,experiments_v2/analysis_v3/figures/TN07_tile_barriers.pdf,Bản sao SHA-256 trùng artifact
+fig:v3-copy,TN08_copy,PDF vector,experiments_v2/analysis_v3/figures/TN08_copy.pdf,Bản sao SHA-256 trùng artifact
+fig:v3-bind,TN09_affinity,PDF vector,experiments_v2/analysis_v3/figures/TN09_affinity.pdf,Bản sao SHA-256 trùng artifact
+fig:v3-fusion,TN10_fused_par3_heatmap,PDF vector,experiments_v2/analysis_v3/figures/TN10_fused_par3_heatmap.pdf,Bản sao SHA-256 trùng artifact
+fig:v3-retention,TN10_compaction,PDF vector,experiments_v2/analysis_v3/figures/TN10_compaction.pdf,Bản sao SHA-256 trùng artifact
+fig:v3-stability,stability,PDF vector,experiments_v2/analysis_v3/figures/stability.pdf,Bản sao SHA-256 trùng artifact

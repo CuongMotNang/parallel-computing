@@ -1,0 +1,36 @@
+# Giao thức thực nghiệm trên i5-12500H
+
+Các mặc định 10 rep và lưới 1.438 cấu hình trên trang này mô tả bộ chạy v2 lịch sử. Chiến dịch khóa v1 dùng 20 rep, hai warm-up, ma trận SHA cố định, entry point `locked` và yêu cầu bằng chứng GO qua `--gate-run`. Preflight mới nhất chưa đạt. Xem [trạng thái giao thức](FINAL_PROTOCOL_STATUS.md) và [lệnh hiện hành](GO_NO_GO_DECISION.md).
+
+## Môi trường và đơn vị đo
+
+- Chạy từ `CuoiKi` bằng Python trong Ubuntu/WSL2. Máy đích có 16 luồng logic và WSL báo L3 18 MiB. Manifest lưu CPU, kernel, thông tin mức cache, system affinity, GCC, libgomp, GNU Make, Python và phiên bản NumPy/pandas/Matplotlib. `build.json` lưu macro `_OPENMP`, thư viện liên kết và hash nhị phân, còn log build lưu toàn bộ lệnh.
+- Dùng GCC với `-O3 -march=native -std=gnu11 -fopenmp`. Phần build v2 thêm cờ cảnh báo, khai báo Linux và cơ chế quan sát nhóm của libgomp. Tắt dynamic, giới hạn 16 luồng, dùng một cấp OpenMP và các giá trị bind/places theo ma trận. Benchmark dùng wait policy mặc định của libgomp. TN01 dùng `OMP_WAIT_POLICY=PASSIVE`.
+- Ghi vị trí guest theo `omp_get_place_num()`, danh sách CPU của từng place, CPU lúc quan sát và mask Linux theo `sched_getaffinity()`. Lấy mẫu tại vùng kernel đầu của warm-up. Với close/spread, runner kiểm tra mask khớp tập CPU của place. Với false, libgomp có thể báo 0 place dù biến môi trường đặt `threads`. Số vCPU và affinity guest chỉ hỗ trợ kết luận về chính sách gắn luồng trong guest.
+
+## Chạy một cấu hình
+
+1. Chọn một cấu hình từ thứ tự xáo trộn bằng seed. Seed dữ liệu riêng, dùng lại giữa các thuật toán. Mỗi cấu hình chạy trong một tiến trình riêng, lần lượt, dưới khóa ở `runs/.lock`. Chạy lúc cắm nguồn, dùng cùng chế độ điện và hạn chế tải nền trong suốt một Run ID.
+2. Kiểm tra `MemAvailable`, giới hạn và mức hiện dùng cgroup, cùng bộ đếm swap. Ước tính riêng theo thuật toán. Kích thước được chặn ở 2^27. Cho phép thử 2^27 nếu qua guard của đúng cấu hình, gồm dự trù scratch GCC cho OpenMP Scan. Cấu hình thiếu RAM hoặc thấy paging được hoãn và ghi trong journal, sau đó có thể resume.
+3. Cấp phát buffer cần dùng và first-touch ngoài bộ đếm thời gian. Scan dùng số nguyên 64 bit có dấu trong [−1000, 1000]. Compaction mã hóa nhãn khác nhau theo vị trí, tạo chính xác floor(n × tỷ lệ/100) phần tử thỏa cùng predicate dương và chia hết cho 3. Cách sinh chọn vị trí có seed và giữ nguyên đầu vào của các phiên bản cùng n và tỷ lệ.
+4. Làm nóng **2 lần**. Trong lần đầu, probe cỡ team thực sự ngay tại từng vùng parallel của kernel thông qua wrapper GCC/libgomp. So sánh toàn bộ đầu ra với vòng tuần tự, dùng trực tiếp đầu vào làm tham chiếu cho Copy. Probe affinity chỉ chạy cho TN09 trong lần này. Vùng đo dùng cùng nhị phân, dynamic tắt và probe không hoạt động.
+5. Đo 10–30 lần chính thức, mặc định **10**. Lấy chênh lệch `omp_get_wtime()` ở cùng luồng gọi quanh mỗi lần gọi kernel. Fork/join và barrier của kernel nằm trong khoảng đo. Cấp phát do driver, first-touch, kiểm tra đầu ra và xuất CSV nằm ngoài. Kiểm tra đầy đủ đầu ra cuối cùng ngoài khoảng đo. Với compaction, kiểm tra số lượng từng lần và đối chiếu thứ tự phần tử ở warm-up đầu và lần cuối.
+6. OpenMP Scan gốc giữ nguyên chỉ thị và có scratch do GCC cấp phát trong kernel. Hàng `kernel_with_compiler_scratch_allocation` là thời gian gọi đầy đủ của chỉ thị, gồm scratch do compiler. Các bảng so sánh sáu scan giữ cột `timing_scope` để nhận diện phép đo này. Hàng `instrumented` của TN06 chỉ dùng để phân tích pha.
+7. So sánh bộ đếm swap toàn guest trước/sau tiến trình. Theo dõi major/minor fault của con trong các lần đo. Có swap thay đổi hoặc major fault trong vùng các rep thì hoãn cả cấu hình rồi chạy lại nếu resume. Theo dõi minor fault để diễn giải scratch của GCC. Giữ toàn bộ rep của cấu hình đã qua kiểm tra.
+
+## Phân tích
+
+- Một hàng raw cho mỗi rep gồm Run ID, ID cấu hình, p yêu cầu, p thực tế, kích thước, tham số, thời gian, loại vùng đo và số lượng compaction. Bảng thống kê dùng median, mean, min, max, Q1, Q3, IQR và độ lệch chuẩn mẫu. Quartile dùng nội suy inclusive. Độ lệch chuẩn trống khi chỉ có một rep.
+- TN02 đối chiếu median với Seq cùng n. `break_even.csv` ghi n đầu tiên trong lưới có speedup ≥ 1 và n ngay trước trong các điểm đã đo, nếu có. Khi kết quả đạt ngay ở n nhỏ nhất, bảng đánh dấu điều đó. Biểu đồ Copy có đầu ra riêng.
+- TN03 dùng cả `T_seq(n)/T_algo(n,p)` và `T_algo(n,1)/T_algo(n,p)`, chia mỗi hệ số cho p thực tế để tính efficiency. Thông lượng là n/T phần tử/s. TN04 dùng `T_algo(workload,1)/T_algo(workload,p)` cho từng workload cố định mỗi luồng.
+- TN05 đọc `vectorization.log` và `kernels.s` để đối chiếu vòng reduce có/không pragma. GCC 15.2 `-O3 -march=native` đã phát AVX2 ở cả hai đối chứng. Cặp này định lượng tác động của **pragma trong cấu hình compiler hiện tại**. Khi cần đối chứng cưỡng bức scalar trong nghiên cứu mở rộng, cần một lượt build và phân tích ISA riêng với cờ đã được ghi nhận.
+- TN06 đo Local Reduce gồm ghi tổng, Offset Calculation, Local Scan và thời gian từ lúc luồng tới barrier đến lúc thoát. Khoảng barrier gồm chi phí barrier và có thể gồm preemption. Đo mỗi luồng bằng đồng hồ của chính luồng đó, rồi xuất tổng thread-seconds, max elapsed của một luồng và wall time ngoài kernel. Timer trong pha và phép ghi thống kê gây overhead. Thời gian join có trong wall time và nằm ngoài các khoảng barrier từng tile.
+- TN07 dùng toàn bộ lưới B để lưu median theo n,p,B và chọn median thấp nhất cho mỗi n,p. TN08 ghi effective GB/s là 16n/T chia 10⁹ và tỷ lệ so với Copy cùng n,p. Cột `estimated_array_access_bytes` mô hình hóa byte truy cập các mảng chính và buffer theo mã. Cả hai đại lượng có ý nghĩa khác lưu lượng DRAM. Copy là tham chiếu thực nghiệm nhạy với cache, ISA và write allocation.
+- TN08 kiểm tra event source dưới sysfs và thử mở event Linux software/hardware. Môi trường hiện tại mở được task-clock, còn cycles/instructions/cache-misses trả ENOENT, sysfs thiếu IMC và máy chưa có lệnh `perf`. Muốn báo byte DRAM cần PMU/IMC khả dụng, bộ đếm read/write được xác minh và hệ số byte tương ứng. Khả năng PMU trên Hyper-V tùy cấu hình guest. [Tài liệu Hyper-V Performance Monitoring](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/performance-monitoring-hardware)
+- TN09 đối chiếu median với false cùng n,p và thuật toán. TN10 đối chiếu median với Seq cùng n và tỷ lệ, theo dõi n/T và lưu count kỳ vọng cho mọi rep.
+
+## Run ID và khôi phục
+
+Mỗi run có `manifest.json` (Git commit, trạng thái working tree trong phạm vi CuoiKi, cấu hình, seed, phần cứng), bản chụp source, `build.json`, `state.json` và journal `events.jsonl`. Thư mục `tests/` ghi trạng thái, thời gian và log TN01. `configs/` lưu mỗi cấu hình đã đo dưới một ID được băm theo các tham số, ghi nguyên tử sau khi qua kiểm tra. `raw/`, `summary/` và `figures/` là đầu ra tái tạo theo dữ liệu trong run đó.
+
+Một run mới tạo ID khác. `resume` xác minh host, libgomp, binary và hash đầu vào, kiểm tra lịch đo cùng các bản ghi trước, rồi chỉ chạy cấu hình chưa có bản ghi hợp lệ. Các phiên làm việc được ghi sự kiện mỗi lần. `verify` đối chiếu khóa run/config/rep trong CSV với các cấu hình lưu thành công và báo trùng/lệch. Run hoàn thành trả về trạng thái hiện có khi resume. Đầu ra trong `runs/` được Git bỏ qua để nhóm có thể lưu trữ độc lập.
